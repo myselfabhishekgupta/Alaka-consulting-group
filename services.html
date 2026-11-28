@@ -268,6 +268,10 @@
     margin-bottom:24px;
   }
   .card .learn{
+    background:none;
+    border:none;
+    padding:0;
+    cursor:pointer;
     font-size:12.5px;
     font-weight: 600;
     letter-spacing:1px;
@@ -277,10 +281,157 @@
     align-items:center;
     gap:6px;
     transition: all 0.2s;
+    font-family: inherit;
   }
   .card:hover .learn{
     color: var(--navy-primary);
     transform: translateX(3px);
+  }
+
+  /* Service Deep-Dive Modal */
+  .modal-card.service-modal {
+    max-width: 920px;
+    width: 95%;
+    max-height: 90vh;
+    padding: 44px 48px;
+    border-top: 4px solid var(--gold-premium);
+  }
+  .service-nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .service-pill {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .service-pill:hover {
+    border-color: var(--gold-premium);
+    color: var(--navy-primary);
+    background: #FFFFFF;
+  }
+  .service-pill.active {
+    background: var(--navy-primary);
+    border-color: var(--navy-primary);
+    color: #FFFFFF;
+  }
+  .service-details-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 32px;
+    margin-top: 24px;
+  }
+  .service-section-title {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--navy-primary);
+    margin: 22px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .service-section-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 14px;
+    background: var(--gold-premium);
+    border-radius: 2px;
+  }
+  .service-deliverables ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .service-deliverables li {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-main);
+    position: relative;
+    padding-left: 18px;
+  }
+  .service-deliverables li::before {
+    content: '▪';
+    color: var(--gold-premium);
+    position: absolute;
+    left: 0;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .service-deliverables strong {
+    color: var(--navy-primary);
+    font-weight: 600;
+  }
+  .methodology-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .methodology-step-item {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 12px 14px;
+  }
+  .methodology-step-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy-primary);
+    margin-bottom: 3px;
+  }
+  .methodology-step-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+  .service-spec-box {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-self: start;
+  }
+  .service-spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .service-spec-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gold-premium);
+  }
+  .service-spec-val {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--navy-primary);
+    line-height: 1.5;
+  }
+  @media (max-width: 820px) {
+    .modal-card.service-modal { padding: 32px 20px; }
+    .service-details-grid { grid-template-columns: 1fr; gap: 24px; }
   }
 
   /* ===== PROCESS ===== */
@@ -549,37 +700,37 @@
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M9 20h6M12 16v4M7 9l3 3 5-5"/></svg></div>
         <h3>Fundraising Advisory</h3>
         <p>Equity and debt mandates executed with discipline. We shape round size, instrument and investor mix to optimise pre-money valuation while limiting dilution.</p>
-        <a href="#" class="learn">Learn More →</a>
+        <button type="button" class="learn" data-service-id="fundraising">Learn More →</button>
       </div>
       <div class="card">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
         <h3>Pitch Deck &amp; Storytelling</h3>
         <p>Teasers, pitch decks and information memoranda that translate traction, unit economics and market opportunity into a persuasive equity story.</p>
-        <a href="#" class="learn">Learn More →</a>
+        <button type="button" class="learn" data-service-id="pitch-deck">Learn More →</button>
       </div>
       <div class="card">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3"/><path d="M4 20c0-2.8 2.2-5 5-5s5 2.2 5 5M16 4h4v4M20 4l-5 5"/></svg></div>
         <h3>Financial Modelling &amp; Valuation</h3>
         <p>Three-statement projections, DCF, comparable-company and precedent-transaction analysis: defensible numbers that hold up under scrutiny.</p>
-        <a href="#" class="learn">Learn More →</a>
+        <button type="button" class="learn" data-service-id="financial-modelling">Learn More →</button>
       </div>
       <div class="card">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 2.7-5.5 6-5.5s6 2.5 6 5.5M14.5 14.8c.6-.2 1-.3 1.5-.3 3.3 0 6 2.5 6 5.5"/></svg></div>
         <h3>Investor Connect</h3>
         <p>Structured outreach to venture funds, private equity houses, family offices and angel syndicates across India, prioritised by sector, stage and ticket size.</p>
-        <a href="#" class="learn">Learn More →</a>
+        <button type="button" class="learn" data-service-id="investor-connect">Learn More →</button>
       </div>
       <div class="card">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></div>
         <h3>Strategic Advisory</h3>
         <p>Buy-side and sell-side M&amp;A, market-entry planning, joint ventures and corporate restructuring designed to compound growth over the long run.</p>
-        <a href="#" class="learn">Learn More →</a>
+        <button type="button" class="learn" data-service-id="strategic-advisory">Learn More →</button>
       </div>
       <div class="card">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M3 9v6l9 5 9-5V9"/></svg></div>
         <h3>Transaction Support</h3>
         <p>Term sheet negotiation, virtual data room management, due diligence coordination and closing documentation, handled through to receipt of funds.</p>
-        <a href="#" class="learn">Learn More →</a>
+        <button type="button" class="learn" data-service-id="transaction-support">Learn More →</button>
       </div>
     </div>
   </div>
@@ -601,31 +752,37 @@
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
         <h3>Equity &amp; Preference Shares</h3>
         <p>Common equity and compulsorily convertible preference shares (CCPS), with liquidation preferences, anti-dilution and board rights negotiated up front.</p>
+        <button type="button" class="learn" data-service-id="equity-ccps">Learn More →</button>
       </div>
       <div class="card">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div>
         <h3>Convertible Notes &amp; SAFEs</h3>
         <p>Documentation-light instruments for seed and bridge rounds, with valuation caps and discounts that reward early conviction.</p>
+        <button type="button" class="learn" data-service-id="convertible-notes">Learn More →</button>
       </div>
       <div class="card">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M5 8a3 3 0 013-3h8a3 3 0 010 6H8a3 3 0 000 6h8a3 3 0 003-3"/></svg></div>
         <h3>Venture Debt</h3>
         <p>Non-dilutive term loans raised alongside equity to fund capex, lengthen runway or reach the next milestone.</p>
+        <button type="button" class="learn" data-service-id="venture-debt">Learn More →</button>
       </div>
       <div class="card">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 20h18M5 20V12m5 8V9m5 11v-6m5 6V5"/></svg></div>
         <h3>Working Capital &amp; Structured Credit</h3>
         <p>Receivable financing, revenue-based financing and mezzanine facilities matched to your cash-flow cycle.</p>
+        <button type="button" class="learn" data-service-id="working-capital">Learn More →</button>
       </div>
       <div class="card">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 17l5-5 4 3 8-9"/><path d="M14 6h6v6"/></svg></div>
         <h3>Secondary Sales</h3>
         <p>Stake transfers, ESOP buybacks and partial exits that give early shareholders liquidity without a fresh primary issue.</p>
+        <button type="button" class="learn" data-service-id="secondary-sales">Learn More →</button>
       </div>
       <div class="card">
         <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M3 9v6l9 5 9-5V9"/></svg></div>
         <h3>Pre-IPO Placements</h3>
         <p>Private placements and anchor positioning for companies preparing to list on the main board or SME platform.</p>
+        <button type="button" class="learn" data-service-id="pre-ipo">Learn More →</button>
       </div>
     </div>
   </div>
@@ -705,6 +862,75 @@
 </section>
 
 <!-- FOOTER -->
+
+<!-- SERVICE DEEP-DIVE MODAL -->
+<div class="modal-overlay" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalServiceTitle">
+  <div class="modal-card service-modal">
+    <button type="button" class="modal-close" id="serviceModalClose" aria-label="Close modal">×</button>
+    
+    <div>
+      <span class="acg-tag" id="modalServiceEyebrow" style="display:inline-block;margin-bottom:8px;">Equity &amp; Debt Mandate Execution</span>
+      <h2 id="modalServiceTitle" style="font-size:clamp(22px, 3vw, 30px);line-height:1.25;margin-bottom:12px;">Fundraising Advisory Mandate</h2>
+    </div>
+
+    <!-- Quick navigation pills between all 12 services & instruments -->
+    <div class="service-nav-pills" role="tablist" aria-label="Services and Instruments Navigation">
+      <button type="button" class="service-pill active" data-target="fundraising">Fundraising Advisory</button>
+      <button type="button" class="service-pill" data-target="pitch-deck">Pitch Deck</button>
+      <button type="button" class="service-pill" data-target="financial-modelling">Financial Modeling</button>
+      <button type="button" class="service-pill" data-target="investor-connect">Investor Connect</button>
+      <button type="button" class="service-pill" data-target="strategic-advisory">Strategic Advisory</button>
+      <button type="button" class="service-pill" data-target="transaction-support">Transaction Support</button>
+      <button type="button" class="service-pill" data-target="equity-ccps">Equity &amp; CCPS</button>
+      <button type="button" class="service-pill" data-target="convertible-notes">Convertibles &amp; SAFEs</button>
+      <button type="button" class="service-pill" data-target="venture-debt">Venture Debt</button>
+      <button type="button" class="service-pill" data-target="working-capital">Working Capital</button>
+      <button type="button" class="service-pill" data-target="secondary-sales">Secondary Sales</button>
+      <button type="button" class="service-pill" data-target="pre-ipo">Pre-IPO Placements</button>
+    </div>
+
+    <div class="article-callout" style="margin: 0 0 20px 0;">
+      <h4>Mandate Scope &amp; Core Thesis</h4>
+      <p id="modalServiceDesc" style="font-size:14px;line-height:1.75;color:var(--text-main);"></p>
+    </div>
+
+    <div class="service-details-grid">
+      <div class="service-deliverables">
+        <div class="service-section-title">Core Advisory Workstreams</div>
+        <ul id="modalServiceDeliverables"></ul>
+
+        <div class="service-section-title" style="margin-top:24px;">Execution Roadmap</div>
+        <div class="methodology-steps" id="modalServiceMethodology"></div>
+      </div>
+
+      <div class="service-spec-box">
+        <h4 style="font-family:var(--font-body);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--navy-primary);margin-bottom:8px;">Mandate Specifications</h4>
+        <div class="service-spec-item">
+          <span class="service-spec-label">Target Stage &amp; Size</span>
+          <span class="service-spec-val" id="modalServiceStage"></span>
+        </div>
+        <div class="service-spec-item">
+          <span class="service-spec-label">Execution Horizon</span>
+          <span class="service-spec-val" id="modalServiceTimeline"></span>
+        </div>
+        <div class="service-spec-item">
+          <span class="service-spec-label">Key Instruments / Formats</span>
+          <span class="service-spec-val" id="modalServiceInstruments"></span>
+        </div>
+        <div class="service-spec-item" style="border-top:1px solid var(--border-color);padding-top:14px;margin-top:4px;">
+          <span class="service-spec-label">Advisory Practice</span>
+          <span class="service-spec-val" style="font-size:12.5px;color:var(--text-secondary);">Alaka Capital Group Deal Team</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-actions" style="margin-top:32px;padding-top:22px;border-top:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <a class="btn-solid" id="modalServiceInquire" href="contact.html">Inquire on This Mandate →</a>
+      <button type="button" class="btn-outline-dark" id="modalServiceCloseBtn">Close</button>
+    </div>
+  </div>
+</div>
+
 <footer style="background:#0B1F3A;border-top:1px solid rgba(228,234,241,0.12);">
   <div class="footer-wrap" style="max-width:1240px;margin:0 auto;padding:56px 48px 32px;">
 
@@ -852,5 +1078,97 @@
   }, { passive: true });
 </script>
   <script src="newsletter.js"></script>
+
+<script>
+  // Service Modal Controller
+  (function() {
+    const servicesDB = {"fundraising":{"category":"Corporate Advisory","eyebrow":"Equity & Debt Mandate Execution","title":"Fundraising Advisory Mandate","overview":"We originate, structure, and execute institutional capital rounds from Pre-Series A to Growth stages. ACG manages the process as a competitive corporate finance transaction, orchestrating investor demand to optimize pre-money valuation while protecting founder equity, control, and long-term governance rights.","workstreams":[{"label":"Round Sizing & Runway Modeling","detail":"Calibrating capital requirements to fund 18–24 months of operational runway with a 25% volatility buffer to withstand market shifts."},{"label":"Capital Instrument Optimization","detail":"Structuring Compulsorily Convertible Preference Shares (CCPS), clean equity, convertible notes, or venture debt tailored to cash flow profiles."},{"label":"Valuation Calibration & Cap Table Modeling","detail":"Forensic pre-money valuation modeling, exit waterfall return projections, and option pool dilution impact analysis."},{"label":"Lead Investor Targeting & Syndicate Management","detail":"Prioritizing lead institutional funds, calculating allocation splits, managing co-investor participation, and driving competitive term sheet tension."},{"label":"Term Sheet Defense & Negotiation","detail":"Negotiating 1x non-participating liquidation preferences, broad-based weighted average anti-dilution, board composition, and balanced reserved matters."}],"methodology":[{"phase":"Phase 1: Architecture (Wks 1–2)","desc":"Mandate scope, financial audit, bottom-up model build, and investment thesis structuring."},{"phase":"Phase 2: Preparation (Wks 3–5)","desc":"Virtual data room setup, institutional teaser, pitch deck finalization, and investor short-listing."},{"phase":"Phase 3: Marketing (Wks 6–9)","desc":"Confidential outreach under NDA, management presentations, partner Q&A, and term sheet solicitation."},{"phase":"Phase 4: Closing (Wks 10–14)","desc":"Term sheet selection, definitive documentation (SHA/SSA), CP satisfaction, and fund disbursement."}],"targetProfile":"Pre-Series A, Series A, Series B, and Growth rounds from ₹5 Cr to ₹150+ Cr ($600K to $20M+).","timeline":"Typically 8 to 14 weeks from preparation to definitive agreement signing.","instruments":"CCPS, Equity, Convertible Notes, Structured Debt","inquireSubject":"Fundraising Advisory Mandate Enquiry"},"pitch-deck":{"category":"Investor Collateral","eyebrow":"Narrative Engineering & Investor Collateral","title":"Pitch Deck & Equity Storytelling","overview":"Institutional funds allocate under 3 minutes to an initial deck review. We translate operational complexity into an undeniable equity story, highlighting unit economics, defensible market moats, scalable go-to-market mechanics, and disciplined capital allocation.","workstreams":[{"label":"1-Page Blind Confidential Teaser","detail":"Executive snapshot designed for swift partner screening, high-impact positioning, and initial bilateral NDA distribution."},{"label":"12–14 Slide Core Pitch Deck","detail":"Institutional narrative arc covering Macro Catalyst, Problem, Proprietary Moat, TAM/SAM/SOM, Unit Economics, Cohort Retention, and Capital Allocation."},{"label":"Confidential Information Memorandum (CIM)","detail":"Comprehensive 30–45 page institutional dossier for partner-level diligence and investment committee review."},{"label":"Financial Summary & Unit Economics Pack","detail":"High-density metrics visualizer detailing LTV/CAC, Magic Number, Net Revenue Retention (NRR), and CAC Payback periods."},{"label":"Anticipated Diligence Q&A Appendix","detail":"15+ slide scenario analysis addressing customer concentration, regulatory exposure, tech stack scalability, and competitive defensibility."}],"methodology":[{"phase":"Step 1: Discovery","desc":"Auditing commercial metrics, customer retention cohorts, unit economics, and competitive moats."},{"phase":"Step 2: Storyboarding","desc":"Structuring the narrative progression, core thesis statements, and slide-by-slide storyline."},{"phase":"Step 3: Financial Graphics","desc":"Designing high-density data visualizations, cohort charts, and institutional financial tables."},{"phase":"Step 4: Rehearsal","desc":"Conducting mock partner pitch sessions and preparing management for IC cross-examination."}],"targetProfile":"Seed to Growth companies seeking Tier 1 institutional capital or looking to re-anchor stalled fundraising conversations.","timeline":"10 to 14 business days with iterative founder review cycles.","instruments":"Teaser, Pitch Deck, CIM, IC Appendix Pack","inquireSubject":"Pitch Deck & Equity Storytelling Enquiry"},"financial-modelling":{"category":"Quantitative Analytics","eyebrow":"Forensic Quantitative Analytics","title":"Financial Modelling & Valuation Support","overview":"An institutional model is not an optimistic spreadsheet exercise; it is an integrated numerical architecture of your business operations. We build dynamic, audit-grade three-statement models and defensible valuation analyses that withstand scrutiny by Big-4 diligence teams and IC committees.","workstreams":[{"label":"Integrated 3-Statement Architecture","detail":"Dynamically linked P&L, Balance Sheet, and Cash Flow Statement incorporating working capital cycles (DSO, DPO, DIO)."},{"label":"Bottom-Up Driver Engine","detail":"Headcount ramp-up schedules, sales capacity constraints, lead-to-opportunity conversions, and cohort-based churn curves."},{"label":"Valuation Analysis (DCF & Relative)","detail":"Unlevered Free Cash Flow (FCFF) discounted at sector WACC, combined with EV/ARR and EV/EBITDA peer benchmarks."},{"label":"Scenario & Stress-Testing Matrices","detail":"Interactive Base, Conservative, and Aggressive scenario toggles for board and investor stress-testing."},{"label":"Cap Table Waterfall & Dilution Engine","detail":"Shareholder register simulation modeling post-round dilution, ESOP expansion, and exit distribution tiers."}],"methodology":[{"phase":"Audit Phase","desc":"Reconciling historical financials, normalizing non-recurring items, and validating revenue recognition."},{"phase":"Engine Build","desc":"Constructing bottom-up driver modules: talent ramp, marketing CAC efficiency, and operational overhead."},{"phase":"Valuation Phase","desc":"Building DCF with sensitivity tables (Terminal growth vs. WACC) and Comparable Company peer sets."},{"phase":"Stress-Testing","desc":"Running downside liquidity tests (burn elongation, revenue delays) to determine exact cash trough."}],"targetProfile":"Companies entering institutional due diligence or requiring board-level valuation validation.","timeline":"2 to 3 weeks for full model architecture and valuation report.","instruments":"Integrated 3-Statement Model, DCF, CCA Multiples","inquireSubject":"Financial Modelling & Valuation Enquiry"},"investor-connect":{"category":"Syndicate Management","eyebrow":"Curated Institutional Capital Network","title":"Investor Connect & Syndicate Management","overview":"We replace untargeted blast emails with curated, confidential introductions across our network of 120+ active venture funds, growth equity firms, family offices, and institutional angel syndicates across India, Southeast Asia, and the Middle East.","workstreams":[{"label":"Mandate-Matched Investor Selection","detail":"Filtering funds strictly by sector thesis, stage focus, ticket capacity, and portfolio synergy."},{"label":"Confidential Partner-Level Outreach","detail":"Warm senior-level partner introductions executed under bilateral NDAs."},{"label":"Live Pipeline & Outreach Management","detail":"Real-time tracking of partner interactions, feedback, and diligence request queues."},{"label":"Meeting Preparation & IC Coaching","detail":"Structuring management presentations and conducting mock partner cross-examinations."},{"label":"Syndicate Allocation Optimization","detail":"Assembling complementary syndicates with strategic lead funds and high-value co-investors."}],"methodology":[{"phase":"Cohort Mapping","desc":"Segmenting Tier 1 lead candidates, sector specialists, strategic co-investors, and family offices."},{"phase":"Confidential Intro","desc":"Partner-to-partner briefings under NDA, sharing blind teasers and scheduling intro sessions."},{"phase":"Engagement Management","desc":"Coordinating management meetings, distributing financial models, and gathering IC feedback."},{"phase":"Syndicate Structuring","desc":"Negotiating allocations among co-investors to fill the round without diluting terms."}],"targetProfile":"Companies with verified commercial traction seeking ₹5 Cr to ₹100+ Cr institutional rounds.","timeline":"4 to 8 weeks of active market engagement.","instruments":"VCs, PE Funds, Family Offices, CVCs","inquireSubject":"Investor Connect Enquiry"},"strategic-advisory":{"category":"Corporate Finance","eyebrow":"M&A, Restructuring & Enterprise Strategy","title":"Strategic Advisory & Corporate Finance","overview":"Advising scaling and mature companies on inorganic growth, M&A, cross-border joint ventures, and capital structure optimization to compound long-term enterprise value and unlock shareholder liquidity.","workstreams":[{"label":"Sell-Side & Buy-Side M&A Execution","detail":"Target identification, valuation modeling, synergy assessment, transaction negotiation, and definitive deal structuring."},{"label":"Joint Ventures & Strategic Alliances","detail":"Structuring technology transfers, commercial licensing, international market entry, and profit-sharing frameworks."},{"label":"Secondary Share Sales & ESOP Liquidity","detail":"Enabling early investor exits and executive liquidity without primary balance sheet dilution."},{"label":"Corporate Restructuring & Holding Architectures","detail":"Rationalizing multi-entity structures, IP ownership, and resolving inter-company accounts."},{"label":"Pre-IPO Governance & Diagnostics","detail":"Auditing board composition, internal financial controls, and statutory compliance ahead of listing."}],"methodology":[{"phase":"Strategic Review","desc":"Evaluating strategic alternatives: standalone growth, capital raise, acquisition, or trade sale."},{"phase":"Counterparty Mapping","desc":"Identifying synergistic strategic acquirers or targets across domestic and cross-border corridors."},{"phase":"Deal Execution","desc":"Leading confidential negotiations, synergy valuation models, and commercial terms structuring."},{"phase":"Integration & Closing","desc":"Coordinating regulatory approvals (CCI, RBI), definitive documentation, and closing settlement."}],"targetProfile":"Established startups, profitable scale-ups, and mid-market enterprises pursuing inorganic scale or strategic liquidity.","timeline":"3 to 6 months depending on regulatory and commercial complexity.","instruments":"M&A, Secondaries, Strategic JVs, Buybacks","inquireSubject":"Strategic Advisory Enquiry"},"transaction-support":{"category":"Transaction Execution","eyebrow":"Confirmatory Diligence & Closing Execution","title":"Transaction Support & Diligence Management","overview":"Managing the critical bridge between term sheet execution and fund receipt. We administer virtual data rooms, coordinate multi-disciplinary diligence teams, and negotiate commercial documentation clauses to ensure zero deal slippage.","workstreams":[{"label":"Virtual Data Room (VDR) Administration","detail":"Secure, multi-tier data room architecture with granular permission controls, watermarking, and audit logs."},{"label":"Definitive Agreement Commercial Review","detail":"Aligning Shareholders’ Agreements (SHA) and Share Subscription Agreements (SSA) with agreed term sheets."},{"label":"Due Diligence Coordination","detail":"Managing financial, tax, legal, and technical diligence workflows and drafting formal disclosure schedules."},{"label":"Conditions Precedent (CP) Tracking","detail":"Tracking regulatory approvals, ROC filings, board resolutions, and escrow documentation."},{"label":"Closing & Fund Settlement Oversight","detail":"Coordinating share issuance, FCGPR filings with RBI for foreign remittances, and post-close share certificates."}],"methodology":[{"phase":"VDR Setup","desc":"Auditing, indexing, and populating the 7 core diligence folders ahead of investor access."},{"phase":"Diligence Q&A","desc":"Coordinating responses to legal, tax, and financial inquiries with external advisors."},{"phase":"SHA/SSA Review","desc":"Collaborating with legal counsel on commercial clauses, indemnities, and disclosure letters."},{"phase":"Funds Disbursement","desc":"Clearing CP milestones, verifying escrow receipts, and finalizing regulatory statutory filings."}],"targetProfile":"All companies entering post-term sheet confirmatory diligence or preparing for rigorous audit scrutiny.","timeline":"4 to 8 weeks from term sheet execution to fund settlement.","instruments":"VDR, SHA / SSA Review, CP Clearance, Escrow","inquireSubject":"Transaction Support Enquiry"},"equity-ccps":{"category":"Capital Instruments","eyebrow":"Core Capital Instrument","title":"Equity & Preference Shares (CCPS) Structuring","overview":"In Indian venture capital and private equity, Compulsorily Convertible Preference Shares (CCPS) are the primary investment vehicle. We structure CCPS terms to ensure full statutory compliance under the Companies Act and FEMA regulations while optimizing founder equity protection and exit waterfall rights.","workstreams":[{"label":"Conversion Ratio Formulation","detail":"Designing fixed vs. performance-linked conversion ratios based on agreed milestone valuations."},{"label":"Liquidation Preference Protection","detail":"Enforcing clean 1x non-participating liquidation hurdles to protect common shareholders in moderate exits."},{"label":"Anti-Dilution Mechanisms","detail":"Structuring broad-based weighted average formulas and strictly excluding punitive full-ratchet clauses."},{"label":"Voting & Board Entitlements","detail":"Structuring proportional voting rights, affirmative reserved matters, and balanced board representation."}],"methodology":[{"phase":"Instrument Design","desc":"Evaluating balance sheet impact, dividend preferences, and FEMA valuation requirements."},{"phase":"Term Negotiation","desc":"Negotiating liquidation waterfall, anti-dilution, and conversion terms with investors."},{"phase":"Statutory Filing","desc":"Coordinating valuation certificates (Rule 11UA / DCF) and ROC filing documentation."}],"targetProfile":"Early-stage to Growth equity rounds from Seed to Series C.","timeline":"Typically 6 to 10 weeks within the fundraising mandate.","instruments":"CCPS, Equity Shares, Differential Voting Rights (DVR)","inquireSubject":"Equity & CCPS Structuring Enquiry"},"convertible-notes":{"category":"Capital Instruments","eyebrow":"Early-Stage & Bridge Instrument","title":"Convertible Notes & SAFEs Advisory","overview":"Documentation-light instruments for seed rounds, bridge financing, or runway extension between priced equity rounds, deferring valuation negotiations until a qualified priced round while granting investors conversion discounts and valuation caps.","workstreams":[{"label":"Valuation Cap & Discount Rate Calibration","detail":"Balancing early investor conviction with 15%–25% discounts and realistic valuation caps that avoid founder dilution shocks."},{"label":"Qualified Financing Thresholds","detail":"Defining explicit qualifying financing amounts that trigger automatic equity conversion."},{"label":"Maturity & Interest Terms","detail":"Structuring non-cash compounding interest rates (6%–10%) and manageable maturity windows (18–24 months)."},{"label":"Regulatory Compliance (FEMA / DPIIT)","detail":"Ensuring foreign convertible notes comply strictly with DPIIT startup recognition and RBI FEMA guidelines."}],"methodology":[{"phase":"Terms Calibration","desc":"Setting valuation cap, discount rate, interest rate, and maturity horizon."},{"phase":"Agreement Execution","desc":"Drafting streamlined Convertible Note Purchase Agreements or iSAFEs."},{"phase":"Downstream Conversion","desc":"Managing cap table conversion mechanics during the subsequent Series A priced round."}],"targetProfile":"Seed, Pre-Series A, and Bridge financings raising ₹1 Cr to ₹15 Cr ($150K to $2M).","timeline":"2 to 4 weeks execution.","instruments":"Convertible Notes, SAFEs, iSAFEs","inquireSubject":"Convertible Notes & SAFEs Enquiry"},"venture-debt":{"category":"Capital Instruments","eyebrow":"Non-Dilutive Growth Capital","title":"Venture Debt & Structured Credit","overview":"Non-dilutive senior secured loans raised alongside equity to extend operational runway, finance capital expenditures, or bridge to subsequent milestone step-ups without incurring significant equity dilution.","workstreams":[{"label":"Debt Quantum Sizing","detail":"Calibrating debt sizing to 20%–35% of the most recent equity round, extending runway by 6–9 months."},{"label":"Equity Warrant Negotiation","detail":"Negotiating minimal equity coverage (typically 0.5%–2% warrants) with cash-neutral exercise provisions."},{"label":"Interest-Only (IO) Periods","detail":"Structuring 6 to 12 months of interest-only amortization to prevent near-term liquidity drain."},{"label":"Financial Covenants Management","detail":"Calibrating minimum cash balances and debt service coverage ratios (DSCR) to prevent covenant breaches."}],"methodology":[{"phase":"Lender Selection","desc":"Targeting active venture debt funds and specialized NBFCs aligned with company sector."},{"phase":"Term Sheet Comparison","desc":"Evaluating all-in cost of capital: coupon rate, processing fees, and warrant coverage."},{"phase":"Closing & Security","desc":"Drafting Sanction Letters, Loan Agreements, Hypothecation Deeds, and ROC charge creation."}],"targetProfile":"Series A to Growth Stage venture-backed companies with 12+ months existing runway.","timeline":"4 to 6 weeks from mandate to disbursement.","instruments":"Senior Secured Debt, Term Loans, Venture Credit","inquireSubject":"Venture Debt Structuring Enquiry"},"working-capital":{"category":"Capital Instruments","eyebrow":"Cash Flow & Asset Facilities","title":"Working Capital & Structured Credit Solutions","overview":"Customized credit lines, receivable discounting, and revenue-based financing facilities designed to finance operating cycles and inventory buildup without dilutive equity issuance.","workstreams":[{"label":"Receivable & Invoice Discounting","detail":"Monetizing enterprise trade receivables with leading NBFCs and fintech credit funds."},{"label":"Revenue-Based Financing (RBF)","detail":"Structuring flexible repayments tied directly to monthly gross receipts for predictable recurring business models."},{"label":"Inventory & Supply Chain Finance","detail":"Unlocking working capital tied up in procurement, manufacturing, and distribution channels."},{"label":"Mezzanine & Subordinated Credit","detail":"Structuring subordinated debt with flexible repayment profiles for capital-intensive expansions."}],"methodology":[{"phase":"Cash Flow Diagnostic","desc":"Auditing Cash Conversion Cycle (DIO + DSO - DPO) and liquidity stress points."},{"phase":"Facility Sizing","desc":"Matching credit facility structures to specific seasonal inventory or receivable lags."},{"phase":"Onboarding & Disbursement","desc":"Setting up revolving drawing lines with automated settlement integration."}],"targetProfile":"Profitable or cash-flow generating enterprises with high working capital intensity.","timeline":"3 to 6 weeks execution.","instruments":"Invoice Discounting, Revolving Credit Lines, RBF, Mezzanine","inquireSubject":"Working Capital & Structured Credit Enquiry"},"secondary-sales":{"category":"Capital Instruments","eyebrow":"Shareholder Liquidity Solutions","title":"Secondary Share Sales & ESOP Liquidity","overview":"Providing liquidity to founders, early angel investors, and key employees through structured secondary share transfers without requiring a fresh primary issuance or balance sheet dilution.","workstreams":[{"label":"ESOP Liquidity Programs","detail":"Designing corporate ESOP buyback programs, secondary pool allocations, and tax-efficient tender offers."},{"label":"Early Investor & Angel Exits","detail":"Facilitating partial or complete exits for early backers through secondary transactions with incoming institutional growth funds."},{"label":"Shareholder ROFR & Transfer Compliance","detail":"Navigating Right of First Refusal (ROFR), tag-along rights, and transfer restrictions under existing SHAs."},{"label":"Pricing & Tax Optimization","detail":"Fair market valuation (FMV) reporting, Section 56(2)(viib) compliance, and capital gains tax planning."}],"methodology":[{"phase":"Pool Architecture","desc":"Determining secondary size, seller eligibility criteria, and pricing discount/premium."},{"phase":"Buyer Syndication","desc":"Identifying secondary crossover funds, growth funds, and family offices."},{"phase":"Transfer Execution","desc":"Drafting Share Purchase Agreements (SPA), indemnity covenants, and escrow settlements."}],"targetProfile":"Series B to Pre-IPO companies with strong secondary institutional demand.","timeline":"4 to 8 weeks execution.","instruments":"Secondary SPVs, ESOP Tender Offers, Direct SPAs","inquireSubject":"Secondary Share Sales Enquiry"},"pre-ipo":{"category":"Capital Instruments","eyebrow":"Public Listing Preparation","title":"Pre-IPO Placements & Anchor Positioning","overview":"Private placements and anchor investor positioning for companies preparing for main board (NSE/BSE) or SME platform listings, establishing valuation benchmarks and institutional credibility ahead of public filing.","workstreams":[{"label":"Pre-IPO Equity Placements","detail":"Securing high-net-worth individuals (HNIs), family offices, and institutional crossover funds at premium valuations."},{"label":"Anchor Investor Curation","detail":"Structuring anchor investor allocations to de-risk public subscription and drive market momentum."},{"label":"SEBI Listing Diagnostics","detail":"Benchmarking corporate financials, board committees, and regulatory disclosures against listing regulations."},{"label":"Merchant Banker & Syndicate Coordination","detail":"Collaborating with lead managers and legal advisors to orchestrate the public offering roadmap."}],"methodology":[{"phase":"IPO Readiness Audit","desc":"Evaluating revenue threshold, EBITDA quality, corporate governance, and DRHP readiness."},{"phase":"Placement Structuring","desc":"Placing 5%–15% secondary or primary equity with cornerstone pre-IPO institutional funds."},{"phase":"Anchor Syndicate","desc":"Securing marquee anchor commitments prior to opening public issue subscription."}],"targetProfile":"Companies with ₹30 Cr+ Revenue preparing for listing within 12–24 months.","timeline":"3 to 6 months comprehensive advisory.","instruments":"Pre-IPO Placements, Anchor Syndicate Allocations","inquireSubject":"Pre-IPO Placements Enquiry"}};
+    const modal = document.getElementById('serviceModal');
+    const closeBtn = document.getElementById('serviceModalClose');
+    const footerCloseBtn = document.getElementById('modalServiceCloseBtn');
+    const eyebrowEl = document.getElementById('modalServiceEyebrow');
+    const titleEl = document.getElementById('modalServiceTitle');
+    const descEl = document.getElementById('modalServiceDesc');
+    const deliverablesEl = document.getElementById('modalServiceDeliverables');
+    const methodologyEl = document.getElementById('modalServiceMethodology');
+    const stageEl = document.getElementById('modalServiceStage');
+    const timelineEl = document.getElementById('modalServiceTimeline');
+    const instrumentsEl = document.getElementById('modalServiceInstruments');
+    const inquireBtn = document.getElementById('modalServiceInquire');
+    const pills = document.querySelectorAll('.service-pill');
+    let serviceModalScrollY = 0;
+
+    function renderService(serviceKey) {
+      const data = servicesDB[serviceKey];
+      if (!data) return;
+
+      eyebrowEl.textContent = data.eyebrow;
+      titleEl.textContent = data.title;
+      descEl.textContent = data.overview;
+      deliverablesEl.innerHTML = data.workstreams.map(w => '<li><strong>' + w.label + ':</strong> ' + w.detail + '</li>').join('');
+      
+      if (data.methodology && data.methodology.length) {
+        methodologyEl.innerHTML = data.methodology.map(m => 
+          '<div class="methodology-step-item"><div class="methodology-step-title">' + m.phase + '</div><div class="methodology-step-desc">' + m.desc + '</div></div>'
+        ).join('');
+      } else {
+        methodologyEl.innerHTML = '';
+      }
+
+      stageEl.textContent = data.targetProfile;
+      timelineEl.textContent = data.timeline;
+      instrumentsEl.textContent = data.instruments;
+      inquireBtn.href = 'mailto:contact@alakacg.com?subject=' + encodeURIComponent(data.inquireSubject);
+
+      pills.forEach(pill => {
+        pill.classList.toggle('active', pill.dataset.target === serviceKey);
+      });
+      modal.querySelector('.modal-card').scrollTop = 0;
+    }
+
+    function openService(serviceKey) {
+      renderService(serviceKey);
+      serviceModalScrollY = window.scrollY;
+      document.body.style.top = '-' + serviceModalScrollY + 'px';
+      document.body.classList.add('nav-lock');
+      modal.classList.add('open');
+    }
+
+    function closeServiceModal() {
+      modal.classList.remove('open');
+      document.body.classList.remove('nav-lock');
+      document.body.style.top = '';
+      window.scrollTo(0, serviceModalScrollY);
+    }
+
+    document.querySelectorAll('.card .learn[data-service-id]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const id = btn.getAttribute('data-service-id');
+        openService(id);
+      });
+    });
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        renderService(pill.dataset.target);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeServiceModal);
+    if (footerCloseBtn) footerCloseBtn.addEventListener('click', closeServiceModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeServiceModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeServiceModal();
+      }
+    });
+  })();
+</script>
+
 </body>
 </html>
