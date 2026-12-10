@@ -5,6 +5,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Alaka Capital Group is a boutique investment banking and fundraising advisory firm supporting founders and investors across equity, debt and strategic transactions.">
+<link rel="canonical" href="https://alakacg.com/">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alaka Capital Group">
+<meta property="og:title" content="Alaka Capital Group">
+<meta property="og:description" content="Alaka Capital Group is a boutique investment banking and fundraising advisory firm supporting founders and investors across equity, debt and strategic transactions.">
+<meta property="og:url" content="https://alakacg.com/">
+<meta property="og:image" content="https://alakacg.com/logo-templates/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alaka Capital Group">
+<meta name="twitter:description" content="Alaka Capital Group is a boutique investment banking and fundraising advisory firm supporting founders and investors across equity, debt and strategic transactions.">
+<meta name="twitter:image" content="https://alakacg.com/logo-templates/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Alaka Capital Group","alternateName":"ACG","url":"https://alakacg.com/","logo":"https://alakacg.com/logo-templates/acgpng.png","image":"https://alakacg.com/logo-templates/og-image.jpg","description":"Alaka Capital Group is a boutique investment banking and fundraising advisory firm supporting founders and investors across equity, debt and strategic transactions.","telephone":"+91-77598-80916","email":"contact@alakacg.com","priceRange":"On request","areaServed":"IN","address":{"@type":"PostalAddress","streetAddress":"202, Applewood","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380057","addressCountry":"IN"},"department":[{"@type":"ProfessionalService","name":"Alaka Capital Group, Indore","telephone":"+91-77598-80916","address":{"@type":"PostalAddress","streetAddress":"401, 4th floor, Mangal City Mall, Scheme No. 54 PU 4, Vijay Nagar","addressLocality":"Indore","addressRegion":"Madhya Pradesh","postalCode":"452010","addressCountry":"IN"}}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"}],"founder":{"@type":"Person","name":"Abhishek Gupta","jobTitle":"Founder & CEO"},"knowsAbout":["Fundraising advisory","Pitch decks","Financial modelling","Business valuation","Investor connect","Mergers and acquisitions","Venture debt"]}</script>
   <title>Alaka Capital Group</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -478,6 +494,337 @@
       text-align: center;
     }
 
+    /* SECTOR COVERAGE (interactive tiles + detail pop-up) */
+    .sector-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-body);
+      cursor: pointer;
+      padding: 20px 20px 18px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .sector-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-premium);
+      box-shadow: 0 12px 28px rgba(11, 31, 58, 0.08);
+    }
+
+    .sector-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      background: rgba(198, 154, 58, 0.12);
+      color: var(--gold-premium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 6px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .sector-tile:hover .sector-icon {
+      background: var(--navy-primary);
+    }
+
+    .sector-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--navy-primary);
+      line-height: 1.35;
+    }
+
+    .sector-desc {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex-grow: 1;
+    }
+
+    .sector-more {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-premium);
+      transition: transform 0.2s ease;
+    }
+
+    .sector-tile:hover .sector-more {
+      transform: translateX(3px);
+    }
+
+    .sector-modal .sector-card {
+      max-width: 780px;
+      padding: 36px 36px 26px;
+    }
+
+    .sector-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      padding-right: 36px;
+    }
+
+    .sector-head-icon {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 6px;
+      background: var(--navy-primary);
+      color: var(--gold-premium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .sector-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-premium);
+    }
+
+    .sector-modal .sector-card h2 {
+      margin: 2px 0 0;
+    }
+
+    .sector-overview {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .sector-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .sector-cols section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 18px 18px 14px;
+    }
+
+    .sector-cols h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy-primary);
+      margin-bottom: 10px;
+    }
+
+    .sector-cols h3 i {
+      color: var(--gold-premium);
+      font-size: 16px;
+    }
+
+    .sector-cols ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sector-cols li {
+      position: relative;
+      padding: 5px 0 5px 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .sector-cols li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-premium);
+    }
+
+    .sector-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sector-metrics span {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--navy-primary);
+    }
+
+    .sector-help {
+      margin-top: 16px;
+      background: var(--navy-primary);
+      border-left: 3px solid var(--gold-premium);
+      border-radius: 4px;
+      padding: 16px 18px;
+    }
+
+    .sector-help b {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #E4C982;
+      margin-bottom: 6px;
+    }
+
+    .sector-help p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #DCE3EC;
+      margin: 0;
+    }
+
+    .sector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .sector-actions .acg-btn {
+      margin-top: 0;
+    }
+
+    .sector-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy-primary);
+      text-decoration: none;
+    }
+
+    .sector-link:hover {
+      color: var(--gold-premium);
+    }
+
+    .sector-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .sector-nav button {
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 6px 0;
+    }
+
+    .sector-nav button:hover {
+      color: var(--gold-premium);
+    }
+
+    .sector-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #8A97A8;
+    }
+
+    @media (max-width: 480px) {
+      .sector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sector-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .sector-modal {
+        padding: 0;
+        align-items: stretch;
+      }
+
+      .sector-modal .sector-card {
+        max-height: 100%;
+        height: 100%;
+        border-radius: 0;
+        padding: 26px 20px 20px;
+      }
+
+      .sector-head-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 22px;
+      }
+    }
+
+    /* FOUNDER TOOLKIT */
+    .toolkit-band {
+      background: radial-gradient(ellipse at 90% 10%, rgba(198, 154, 58, 0.12), transparent 40%), linear-gradient(180deg, #F7F9FC, #FFFFFF);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .toolkit-card {
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .toolkit-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: var(--gold-premium);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .toolkit-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .toolkit-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 4px;
+      background: var(--navy-primary);
+      color: var(--gold-premium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
     /* RESPONSIVE */
     @media (max-width: 900px) {
       .services-grid {
@@ -635,6 +982,7 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
       <a href="startups.html">For Startups</a>
       <a href="investors.html">For Investors</a>
       <a href="insights.html">Insights</a>
+      <a href="tools.html">Tools</a>
       <a href="contact.html">Contact Us</a>
       <a href="about.html">About Us</a>
     </div>
@@ -761,24 +1109,116 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
   </section>
 
   <!-- SECTOR COVERAGE -->
-  <section class="acg-section">
+  <section class="acg-section" id="sectors">
     <div class="acg-wrap">
       <div class="acg-head"><span class="acg-eyebrow">Sector Coverage</span>
         <h2>Perspectives Across Evolving Sectors</h2>
-        <p>We follow established industries and emerging themes alike, building a working knowledge of the economics, regulation and investor appetite that shape each one.</p></div>
-      <div class="acg-tiles">
-        <div class="acg-tile">Technology &amp; SaaS</div>
-        <div class="acg-tile">FinTech</div>
-        <div class="acg-tile">Healthcare &amp; Life Sciences</div>
-        <div class="acg-tile">Consumer &amp; Retail</div>
-        <div class="acg-tile">Manufacturing</div>
-        <div class="acg-tile">Infrastructure</div>
-        <div class="acg-tile">Logistics &amp; Supply Chain</div>
-        <div class="acg-tile">AgriTech</div>
-        <div class="acg-tile">EdTech</div>
-        <div class="acg-tile">Climate &amp; Sustainability</div>
-        <div class="acg-tile">Real Estate &amp; PropTech</div>
-        <div class="acg-tile">Impact Enterprises</div>
+        <p>We follow established industries and emerging themes alike, building a working knowledge of the economics, regulation and investor appetite that shape each one. Select a sector to see what drives it, what investors look for and how companies in it raise capital.</p></div>
+      <div class="acg-tiles sector-grid">
+        <button type="button" class="acg-tile sector-tile" data-sector="saas" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-cloud-computing"></i></span>
+          <span class="sector-name">Technology &amp; SaaS</span>
+          <span class="sector-desc">Recurring-revenue software, from vertical SaaS to AI-led products.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="fintech" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-building-bank"></i></span>
+          <span class="sector-name">FinTech</span>
+          <span class="sector-desc">Payments, lending, wealth and the infrastructure behind them.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="health" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-heartbeat"></i></span>
+          <span class="sector-name">Healthcare &amp; Life Sciences</span>
+          <span class="sector-desc">Care delivery, diagnostics, pharma, medtech and health-tech.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="consumer" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-shopping-bag"></i></span>
+          <span class="sector-name">Consumer &amp; Retail</span>
+          <span class="sector-desc">D2C and omnichannel brands built on repeat customers.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="manufacturing" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-building-factory-2"></i></span>
+          <span class="sector-name">Manufacturing</span>
+          <span class="sector-desc">Engineering, electronics and chemicals riding supply-chain shifts.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="infrastructure" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-building-bridge-2"></i></span>
+          <span class="sector-name">Infrastructure</span>
+          <span class="sector-desc">Long-life assets funded through structured capital stacks.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="logistics" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-truck-delivery"></i></span>
+          <span class="sector-name">Logistics &amp; Supply Chain</span>
+          <span class="sector-desc">Freight, warehousing, last-mile and supply-chain software.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="agritech" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-plant-2"></i></span>
+          <span class="sector-name">AgriTech</span>
+          <span class="sector-desc">Market linkages, agri-finance and food processing at scale.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="edtech" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-school"></i></span>
+          <span class="sector-name">EdTech</span>
+          <span class="sector-desc">Outcome-led learning, upskilling and institution software.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="climate" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-leaf"></i></span>
+          <span class="sector-name">Climate &amp; Sustainability</span>
+          <span class="sector-desc">Renewables, EV value chains and circular-economy models.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="realestate" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-building-skyscraper"></i></span>
+          <span class="sector-name">Real Estate &amp; PropTech</span>
+          <span class="sector-desc">Development, managed spaces and property technology.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+        <button type="button" class="acg-tile sector-tile" data-sector="impact" aria-haspopup="dialog">
+          <span class="sector-icon"><i class="ti ti-world-heart"></i></span>
+          <span class="sector-name">Impact Enterprises</span>
+          <span class="sector-desc">Businesses delivering measurable social and environmental outcomes.</span>
+          <span class="sector-more">Explore sector →</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER TOOLKIT -->
+  <section class="acg-section toolkit-band">
+    <div class="acg-wrap">
+      <div class="acg-head"><span class="acg-eyebrow">Free Founder Toolkit</span>
+        <h2>Model Your Raise Before You Pitch</h2>
+        <p>Three interactive tools from our advisory playbook. No sign-up, and nothing you enter leaves your browser.</p></div>
+      <div class="acg-grid">
+        <a class="acg-card toolkit-card" href="tools.html#readiness">
+          <span class="toolkit-icon"><i class="ti ti-gauge"></i></span>
+          <span class="acg-tag">2-minute quiz</span>
+          <h3>Fundraising Readiness Score</h3>
+          <p>Eight questions investors ask in every first meeting. Get a score out of 100 and the gaps to close first.</p>
+          <span class="acg-link">Check my readiness →</span>
+        </a>
+        <a class="acg-card toolkit-card" href="tools.html#dilution">
+          <span class="toolkit-icon"><i class="ti ti-chart-donut"></i></span>
+          <span class="acg-tag">Calculator</span>
+          <h3>Dilution &amp; Cap Table</h3>
+          <p>See exactly what a round and a new ESOP pool do to your ownership and the value of your stake.</p>
+          <span class="acg-link">Calculate dilution →</span>
+        </a>
+        <a class="acg-card toolkit-card" href="tools.html#runway">
+          <span class="toolkit-icon"><i class="ti ti-hourglass"></i></span>
+          <span class="acg-tag">Planner</span>
+          <h3>Runway &amp; Round Size</h3>
+          <p>Find out when your cash runs out, when to start raising, and how much to raise with a safety buffer.</p>
+          <span class="acg-link">Plan my runway →</span>
+        </a>
       </div>
     </div>
   </section>
@@ -849,6 +1289,7 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
           <li><a href="startups.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">For Startups</a></li>
           <li><a href="investors.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">For Investors</a></li>
           <li><a href="insights.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Insights</a></li>
+          <li><a href="tools.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Founder Toolkit</a></li>
           <li><a href="careers.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Careers</a></li>
           <li><a href="contact.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Contact</a></li>
           <li><a href="about.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">About Us</a></li>
@@ -913,7 +1354,7 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
 
     <!-- Bottom Bar -->
     <div class="footer-bottom-bar" style="display:flex;align-items:center;justify-content:space-between;padding-top:24px;flex-wrap:wrap;gap:12px;">
-      <span style="font-size:12px;color:#8FA0B8;letter-spacing:0.3px;">© 2025 Alaka Capital Group. All Rights Reserved.</span>
+      <span style="font-size:12px;color:#8FA0B8;letter-spacing:0.3px;">© 2026 Alaka Capital Group. All Rights Reserved.</span>
       <div style="display:flex;align-items:center;gap:6px;">
         <a href="#" style="font-size:12px;color:#8FA0B8;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#8FA0B8'">Privacy Policy</a>
         <span style="color:#8FA0B8;font-size:12px;padding:0 4px;">|</span>
@@ -940,12 +1381,13 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
     }
 
     function closeNav() {
+      if (!navLinks.classList.contains('nav-open')) return;
       navLinks.classList.remove('nav-open');
       navToggle.classList.remove('active');
       navToggle.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('nav-lock');
       document.body.style.top = '';
-      window.scrollTo(0, lockedScrollY);
+      window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
     }
 
     navToggle.addEventListener('click', () => {
@@ -963,6 +1405,10 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeNav();
     });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) closeNav();
+    }, { passive: true });
 
     window.addEventListener('scroll', () => {
       siteNav.classList.toggle('scrolled', window.scrollY > 10);
@@ -995,6 +1441,9 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
     });
   </script>
   <script src="newsletter.js"></script>
+  <script src="chatbot.js" defer></script>
+  <script src="site.js" defer></script>
+  <script src="sectors.js" defer></script>
 </body>
 
 </html>

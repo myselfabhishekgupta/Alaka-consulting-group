@@ -793,9 +793,12 @@ body.nav-lock {
     right: 0;
     width: 100%;
     height: calc(100vh - 72px);
+    height: calc(100dvh - 72px);
+    overflow-y: auto;
     background: #FFFFFF;
     flex-direction: column;
     justify-content: center;
+    justify-content: safe center;
     align-items: center;
     gap: 1.75rem;
     transform: translateX(100%);
@@ -1052,11 +1055,22 @@ body.nav-lock {
   .nav-cta { white-space: nowrap; }
 }
 
-/* Keep the desktop nav on one line now that it carries seven links */
+/* Keep the desktop nav on one line now that it carries eight links */
 @media (min-width: 769px) and (max-width: 1240px) {
   nav { padding-left: 1.5rem; padding-right: 1.5rem; }
   .nav-links { gap: 1.1rem; }
   .nav-links a { font-size: 12.5px; }
+  .logo-text .top, .logo-text .sub { white-space: nowrap; }
+  .nav-links a { white-space: nowrap; }
+}
+@media (min-width: 769px) and (max-width: 1060px) {
+  nav { padding-left: 1rem; padding-right: 1rem; }
+  .nav-links { gap: 0.8rem; }
+  .nav-links a { font-size: 12px; }
+}
+/* Narrow tablets: keep the logo mark, drop the wordmark to make room */
+@media (min-width: 769px) and (max-width: 920px) {
+  .nav-logo .logo-text { display: none; }
 }
 
 @media (max-width: 1024px) {
@@ -1271,4 +1285,71 @@ body.nav-lock {
   .article-metrics-grid { grid-template-columns: repeat(2, 1fr); }
   .article-cta-box { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
   .card-actions { flex-direction: column; align-items: flex-start; }
+}
+
+/* ==========================================================================
+   SITE-WIDE ENHANCEMENTS (site.js)
+   ========================================================================== */
+/* Reading progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-premium), #E4C982);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* Reveal on scroll: uses the standalone `translate` property so it never
+   fights with hover transforms on cards. */
+.reveal {
+  opacity: 0;
+  translate: 0 22px;
+  transition: opacity 0.6s ease var(--reveal-delay, 0ms), translate 0.6s ease var(--reveal-delay, 0ms),
+    transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.reveal.revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Visible keyboard focus everywhere (mouse clicks stay clean) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold-premium);
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard and screen-reader users */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 2000;
+  background: var(--navy-primary);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 12px; }
+[tabindex="-1"]:focus { outline: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

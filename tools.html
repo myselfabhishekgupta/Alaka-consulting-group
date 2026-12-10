@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free founder tools from Alaka Capital Group: a fundraising readiness score, a dilution and cap table calculator, and a runway and round-size planner.">
+<link rel="canonical" href="https://alakacg.com/tools.html">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alaka Capital Group">
+<meta property="og:title" content="Alaka Capital Group | Founder Toolkit">
+<meta property="og:description" content="Free founder tools from Alaka Capital Group: a fundraising readiness score, a dilution and cap table calculator, and a runway and round-size planner.">
+<meta property="og:url" content="https://alakacg.com/tools.html">
+<meta property="og:image" content="https://alakacg.com/logo-templates/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alaka Capital Group | Founder Toolkit">
+<meta name="twitter:description" content="Free founder tools from Alaka Capital Group: a fundraising readiness score, a dilution and cap table calculator, and a runway and round-size planner.">
+<meta name="twitter:image" content="https://alakacg.com/logo-templates/og-image.jpg">
+<title>Alaka Capital Group | Founder Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="logo-templates/acgpng.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Founder Toolkit */
+    .tk-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; margin-bottom: 40px; background: #FFFFFF; }
+    .tk-tab { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border: none; border-right: 1px solid var(--border-color); background: #FFFFFF; color: var(--text-secondary); font-family: var(--font-body); font-size: 14.5px; font-weight: 600; text-align: left; cursor: pointer; transition: background .2s ease, color .2s ease; }
+    .tk-tab:last-child { border-right: none; }
+    .tk-tab span { font-family: var(--font-heading); font-size: 22px; color: var(--border-color); transition: color .2s ease; }
+    .tk-tab:hover { background: var(--bg-secondary); color: var(--navy-primary); }
+    .tk-tab.active { background: var(--navy-primary); color: #FFFFFF; }
+    .tk-tab.active span { color: var(--gold-premium); }
+
+    .tk-panel { animation: tkFade .35s ease; }
+    @keyframes tkFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .tk-intro { max-width: 720px; margin-bottom: 28px; }
+    .tk-intro h2 { font-family: var(--font-heading); font-size: clamp(24px, 3vw, 32px); font-weight: 600; color: var(--navy-primary); line-height: 1.2; }
+    .tk-intro p { margin-top: 10px; color: var(--text-secondary); font-size: 15px; line-height: 1.7; }
+
+    .tk-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
+    .tk-card { background: #FFFFFF; border: 1px solid var(--border-color); border-radius: 6px; padding: 28px; }
+    .tk-result { position: sticky; top: 96px; background: linear-gradient(160deg, #0B1F3A, #173F6B); color: #FFFFFF; border-radius: 6px; padding: 30px; box-shadow: 0 18px 50px rgba(11, 31, 58, 0.18); border-top: 3px solid var(--gold-premium); }
+    .tk-result h3 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; margin: 8px 0 6px; color: #FFFFFF; }
+    .tk-result h4 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #E4C982; margin: 22px 0 6px; }
+    .tk-muted { color: #B9C5D6; font-size: 14px; line-height: 1.7; margin-top: 10px; }
+    .tk-note { font-size: 13px; color: var(--text-secondary); line-height: 1.6; background: var(--bg-secondary); border-left: 3px solid var(--gold-premium); padding: 12px 14px; margin-top: 6px; }
+
+    /* Readiness */
+    .tk-progress { height: 6px; background: var(--bg-secondary); border-radius: 3px; overflow: hidden; }
+    .tk-progress-bar { height: 100%; width: 0; background: var(--gold-premium); transition: width .3s ease; }
+    .tk-progress-label { font-size: 12px; color: var(--text-secondary); margin: 8px 0 18px; }
+    .tk-q { border: none; padding: 0; margin: 0 0 24px; }
+    .tk-q legend { display: flex; gap: 10px; align-items: baseline; font-size: 15px; font-weight: 600; color: var(--navy-primary); margin-bottom: 10px; line-height: 1.45; }
+    .tk-q legend span { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--navy-primary); color: var(--gold-premium); font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+    .tk-opt { display: block; position: relative; margin: 0 0 8px 34px; cursor: pointer; }
+    .tk-opt input { position: absolute; opacity: 0; }
+    .tk-opt span { display: block; padding: 10px 14px; border: 1px solid #D7E0EA; border-radius: 4px; font-size: 14px; color: var(--text-main); transition: border-color .15s ease, background .15s ease; }
+    .tk-opt:hover span { border-color: var(--gold-premium); }
+    .tk-opt input:checked + span { border-color: var(--gold-premium); background: rgba(198, 154, 58, .1); color: var(--navy-primary); font-weight: 600; }
+    .tk-opt input:focus-visible + span { outline: 2px solid var(--gold-premium); outline-offset: 2px; }
+
+    .tk-gauge { position: relative; width: 150px; height: 150px; margin: 0 auto 6px; }
+    .tk-gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .tk-gauge circle { fill: none; stroke-width: 10; }
+    .tk-gauge-bg { stroke: rgba(255, 255, 255, .12); }
+    .tk-gauge-fg { stroke: var(--gold-premium); stroke-linecap: round; transition: stroke-dashoffset .6s ease, stroke .3s ease; }
+    .tk-result[data-band="good"] .tk-gauge-fg { stroke: #6FCF97; }
+    .tk-result[data-band="low"] .tk-gauge-fg { stroke: #E0807A; }
+    .tk-gauge-num { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .tk-gauge-num b { font-family: var(--font-heading); font-size: 42px; line-height: 1; }
+    .tk-gauge-num small { color: #8FA0B8; font-size: 12px; margin-top: 4px; }
+    #rdResult { text-align: center; }
+    #rdGaps, #rdResult .tk-cta { text-align: left; }
+    .tk-gaps { list-style: none; padding: 0; margin: 0; }
+    .tk-gaps li { position: relative; padding: 10px 0 10px 22px; border-bottom: 1px solid rgba(255, 255, 255, .1); font-size: 13.5px; line-height: 1.6; color: #DCE3EC; }
+    .tk-gaps li:last-child { border-bottom: none; }
+    .tk-gaps li::before { content: "→"; position: absolute; left: 0; color: var(--gold-premium); }
+
+    /* Inputs */
+    .tk-field { margin-bottom: 22px; }
+    .tk-field label { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--navy-primary); margin-bottom: 8px; }
+    .tk-field label em { font-style: normal; font-weight: 500; color: var(--text-secondary); font-size: 12px; }
+    .tk-field input[type="number"] { width: 100%; padding: 12px 14px; border: 1px solid #D7E0EA; border-radius: 4px; font: 600 16px var(--font-body); color: var(--navy-primary); }
+    .tk-field input[type="number"]:focus { outline: none; border-color: var(--gold-premium); box-shadow: 0 0 0 3px rgba(198, 154, 58, .2); }
+    .tk-field input[type="range"] { width: 100%; accent-color: var(--gold-premium); cursor: pointer; }
+    .tk-field output { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--gold-premium); }
+
+    /* Results */
+    .tk-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255, 255, 255, .1); border-radius: 4px; overflow: hidden; }
+    .tk-stats > div { background: rgba(11, 31, 58, .55); padding: 16px; }
+    .tk-stats small { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #8FA0B8; }
+    .tk-stats b { display: block; margin-top: 6px; font-family: var(--font-heading); font-size: 22px; color: #FFFFFF; }
+    .tk-stats .tk-stat-hl b { color: #E4C982; }
+    .tk-bars { margin-top: 22px; }
+    .tk-bar-row { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; color: #B9C5D6; }
+    .tk-bar { display: flex; height: 30px; border-radius: 3px; overflow: hidden; background: rgba(255, 255, 255, .08); }
+    .tk-bar i { display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 700; color: #0B1F3A; transition: width .4s ease; white-space: nowrap; overflow: hidden; }
+    .c-founder { background: #C69A3A; }
+    .c-others { background: #8FA0B8; }
+    .c-esop { background: #6FCF97; }
+    .c-new { background: #E4EAF1; }
+    .tk-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 11.5px; color: #B9C5D6; }
+    .tk-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+    .tk-alert { margin-top: 18px; padding: 12px 14px; border-radius: 4px; font-size: 13.5px; line-height: 1.55; }
+    .tk-alert.good { background: rgba(111, 207, 151, .14); border-left: 3px solid #6FCF97; color: #D7F5E3; }
+    .tk-alert.mid { background: rgba(198, 154, 58, .16); border-left: 3px solid var(--gold-premium); color: #F3E3BC; }
+    .tk-alert.low { background: rgba(224, 128, 122, .16); border-left: 3px solid #E0807A; color: #F7D4D1; }
+    .tk-cta { margin-top: 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .tk-cta .acg-btn { margin-top: 0; }
+    .tk-link { color: #E4C982; font-size: 13px; font-weight: 600; text-decoration: none; }
+    .tk-link:hover { color: #FFFFFF; }
+    .tk-disclaimer { margin-top: 32px; max-width: 900px; }
+
+    @media (max-width: 900px) {
+      .tk-grid { grid-template-columns: 1fr; }
+      .tk-result { position: static; }
+    }
+    @media (max-width: 640px) {
+      .tk-tabs { grid-template-columns: 1fr; }
+      .tk-tab { border-right: none; border-bottom: 1px solid var(--border-color); padding: 14px 18px; }
+      .tk-tab:last-child { border-bottom: none; }
+      .tk-card, .tk-result { padding: 22px; }
+      .tk-opt { margin-left: 0; }
+      .tk-stats b { font-size: 19px; }
+    }
+  </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HQRPEJ8D8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HQRPEJ8D8S');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1787472185886266');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">
+      <img src="logo-templates/acgpng.png" alt="Alaka Logo">
+    </div>
+    <div class="logo-text">
+      <div class="top">Alaka</div>
+      <div class="sub">Capital Group</div>
+    </div>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="startups.html">For Startups</a>
+    <a href="investors.html">For Investors</a>
+    <a href="insights.html">Insights</a>
+    <a href="tools.html" class="active">Tools</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<main>
+<section class="acg-hero">
+  <div class="acg-wrap acg-hero-grid">
+    <div>
+      <div class="acg-crumb">HOME › FOUNDER TOOLKIT</div>
+      <span class="acg-eyebrow">Free Founder Toolkit</span>
+      <h1>Model Your Raise <span>Before You Pitch.</span></h1>
+      <p>Three quick tools our advisory team uses in first conversations with founders. Check how investor-ready you are, see what a round does to your ownership, and work out how much to raise and when to start.</p>
+      <a class="acg-btn" href="#toolkit">Start With the Readiness Score →</a>
+    </div>
+    <div class="acg-hero-art"><div><small>NO SIGN-UP · RUNS IN YOUR BROWSER</small><strong>Readiness.<br>Dilution.<br>Runway.</strong></div></div>
+  </div>
+</section>
+
+<section class="acg-section" id="toolkit">
+  <div class="acg-wrap">
+    <div class="tk-tabs" role="tablist" aria-label="Founder tools">
+      <button class="tk-tab active" role="tab" id="tab-readiness" aria-controls="readiness" aria-selected="true" data-tool="readiness"><span>01</span>Readiness Score</button>
+      <button class="tk-tab" role="tab" id="tab-dilution" aria-controls="dilution" aria-selected="false" data-tool="dilution" tabindex="-1"><span>02</span>Dilution Calculator</button>
+      <button class="tk-tab" role="tab" id="tab-runway" aria-controls="runway" aria-selected="false" data-tool="runway" tabindex="-1"><span>03</span>Runway &amp; Round Size</button>
+    </div>
+
+    <!-- 1. READINESS SCORE -->
+    <div class="tk-panel active" id="readiness" role="tabpanel" aria-labelledby="tab-readiness">
+      <div class="tk-intro">
+        <h2>Fundraising Readiness Score</h2>
+        <p>Answer eight questions investors test in almost every first meeting. You'll get a score out of 100 and the gaps worth closing first.</p>
+      </div>
+      <div class="tk-grid">
+        <form class="tk-card" id="readinessForm">
+          <div class="tk-progress"><div class="tk-progress-bar" id="rdProgress"></div></div>
+          <p class="tk-progress-label" id="rdProgressLabel">0 of 8 answered</p>
+          <div id="rdQuestions"></div>
+        </form>
+        <aside class="tk-result" id="rdResult" aria-live="polite">
+          <div class="tk-gauge">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="tk-gauge-bg"/>
+              <circle cx="60" cy="60" r="52" class="tk-gauge-fg" id="rdGauge"/>
+            </svg>
+            <div class="tk-gauge-num"><b id="rdScore">–</b><small>/ 100</small></div>
+          </div>
+          <h3 id="rdBand">Answer the questions to see your score</h3>
+          <p id="rdSummary" class="tk-muted">Your result updates as you go.</p>
+          <div id="rdGaps"></div>
+          <div class="tk-cta" id="rdCta" hidden>
+            <a class="acg-btn gold tk-wa" id="rdWa" href="https://wa.me/917759880916" target="_blank" rel="noopener">Discuss my score on WhatsApp →</a>
+            <a class="tk-link" href="startups.html#get-started">or register your startup</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 2. DILUTION -->
+    <div class="tk-panel" id="dilution" role="tabpanel" aria-labelledby="tab-dilution" hidden>
+      <div class="tk-intro">
+        <h2>Dilution &amp; Cap Table Calculator</h2>
+        <p>See what a priced round does to your ownership, including the effect of creating or topping up an ESOP pool before the round.</p>
+      </div>
+      <div class="tk-grid">
+        <form class="tk-card" id="dilutionForm">
+          <div class="tk-field">
+            <label for="dlPre">Pre-money valuation <em>₹ Crore</em></label>
+            <input id="dlPre" type="number" inputmode="decimal" min="0.1" step="0.1" value="40">
+          </div>
+          <div class="tk-field">
+            <label for="dlInv">Amount being raised <em>₹ Crore</em></label>
+            <input id="dlInv" type="number" inputmode="decimal" min="0.1" step="0.1" value="8">
+          </div>
+          <div class="tk-field">
+            <label for="dlFounder">Founders' ownership today <em>%</em></label>
+            <input id="dlFounder" type="range" min="1" max="100" step="1" value="85">
+            <output id="dlFounderOut">85%</output>
+          </div>
+          <div class="tk-field">
+            <label for="dlEsop">New ESOP pool created in this round <em>% of post-money</em></label>
+            <input id="dlEsop" type="range" min="0" max="20" step="0.5" value="5">
+            <output id="dlEsopOut">5%</output>
+          </div>
+          <p class="tk-note">Investors usually ask for the ESOP pool to be created <b>before</b> the round, so it dilutes existing shareholders, not the new investor.</p>
+        </form>
+        <aside class="tk-result" aria-live="polite">
+          <div class="tk-stats">
+            <div><small>Post-money valuation</small><b id="dlPost">–</b></div>
+            <div><small>Investor stake</small><b id="dlInvPct">–</b></div>
+            <div><small>Founders after round</small><b id="dlFounderAfter">–</b></div>
+            <div><small>Value of founder stake</small><b id="dlFounderVal">–</b></div>
+          </div>
+          <div class="tk-bars">
+            <div class="tk-bar-row"><span>Before</span><div class="tk-bar" id="dlBarBefore"></div></div>
+            <div class="tk-bar-row"><span>After</span><div class="tk-bar" id="dlBarAfter"></div></div>
+          </div>
+          <div class="tk-legend">
+            <span><i class="c-founder"></i>Founders</span><span><i class="c-others"></i>Existing investors &amp; ESOP</span><span><i class="c-esop"></i>New ESOP</span><span><i class="c-new"></i>New investor</span>
+          </div>
+          <p class="tk-muted" id="dlInsight"></p>
+          <div class="tk-cta">
+            <a class="acg-btn gold tk-wa" id="dlWa" href="#" target="_blank" rel="noopener">Pressure-test this round with us →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 3. RUNWAY -->
+    <div class="tk-panel" id="runway" role="tabpanel" aria-labelledby="tab-runway" hidden>
+      <div class="tk-intro">
+        <h2>Runway &amp; Round-Size Planner</h2>
+        <p>Find out how long your cash lasts, when to start raising, and a round size that funds your target runway with a safety buffer.</p>
+      </div>
+      <div class="tk-grid">
+        <form class="tk-card" id="runwayForm">
+          <div class="tk-field">
+            <label for="rwCash">Cash in bank today <em>₹ Lakh</em></label>
+            <input id="rwCash" type="number" inputmode="decimal" min="0" step="1" value="120">
+          </div>
+          <div class="tk-field">
+            <label for="rwBurn">Net monthly burn <em>₹ Lakh / month</em></label>
+            <input id="rwBurn" type="number" inputmode="decimal" min="0.1" step="0.5" value="15">
+          </div>
+          <div class="tk-field">
+            <label for="rwTarget">Runway the new round should buy <em>months</em></label>
+            <input id="rwTarget" type="range" min="12" max="36" step="1" value="24">
+            <output id="rwTargetOut">24 months</output>
+          </div>
+          <div class="tk-field">
+            <label for="rwClose">Expected time to close the round <em>months</em></label>
+            <input id="rwClose" type="range" min="3" max="12" step="1" value="6">
+            <output id="rwCloseOut">6 months</output>
+          </div>
+          <div class="tk-field">
+            <label for="rwBuffer">Safety buffer on burn <em>%</em></label>
+            <input id="rwBuffer" type="range" min="0" max="50" step="5" value="25">
+            <output id="rwBufferOut">25%</output>
+          </div>
+        </form>
+        <aside class="tk-result" aria-live="polite">
+          <div class="tk-stats">
+            <div><small>Current runway</small><b id="rwRunway">–</b></div>
+            <div><small>Cash runs out</small><b id="rwZero">–</b></div>
+            <div><small>Start raising by</small><b id="rwStart">–</b></div>
+            <div class="tk-stat-hl"><small>Suggested round size</small><b id="rwRound">–</b></div>
+          </div>
+          <div class="tk-alert" id="rwAlert"></div>
+          <p class="tk-muted" id="rwExplain"></p>
+          <div class="tk-cta">
+            <a class="acg-btn gold tk-wa" id="rwWa" href="#" target="_blank" rel="noopener">Plan this raise with us →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <p class="acg-note tk-disclaimer">These tools give simplified, illustrative estimates for discussion only. They are not financial, legal, tax or investment advice, and real terms depend on your business, investors and documentation. Nothing you enter is stored or sent anywhere unless you choose to message us.</p>
+  </div>
+</section>
+
+<section class="acg-section alt">
+  <div class="acg-wrap">
+    <div class="acg-head"><span class="acg-eyebrow">Next Step</span>
+      <h2>Turn the Numbers Into a Plan</h2>
+      <p>The tools give you a first read. A conversation with our team turns it into a round strategy: instrument, size, valuation range and the investors most likely to lead.</p></div>
+    <div class="acg-grid">
+      <article class="acg-card"><span class="acg-tag">Startups</span><h3>Register Your Startup</h3><p>Share your stage, sector and funding requirement and we'll follow up with the right next step.</p><a class="acg-link" href="startups.html#get-started">Register →</a></article>
+      <article class="acg-card"><span class="acg-tag">Services</span><h3>See How We Run a Raise</h3><p>From mandate and model to term sheet and closing, here's what an engagement covers.</p><a class="acg-link" href="services.html">Explore services →</a></article>
+      <article class="acg-card"><span class="acg-tag">Learn</span><h3>Read the Insights Library</h3><p>Practical primers on readiness, valuation, dilution and choosing between equity and debt.</p><a class="acg-link" href="insights.html">Read insights →</a></article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer style="background:#0B1F3A;border-top:1px solid rgba(228,234,241,0.12);">
+  <div class="footer-wrap" style="max-width:1240px;margin:0 auto;padding:56px 48px 32px;">
+
+    <!-- Top Row -->
+    <div class="footer-top-grid" style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1.4fr;gap:48px;padding-bottom:44px;border-bottom:1px solid rgba(228,234,241,0.12);">
+
+      <!-- Brand -->
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+          <span style="display:flex;align-items:center;justify-content:center;flex-shrink:0;width:64px;height:48px;background:#FFFFFF;border-radius:4px;padding:4px;"><img src="logo-templates/acgpng.png" alt="Alaka Capital Group logo" style="width:100%;height:100%;object-fit:contain;"></span>
+          <div style="display:flex;flex-direction:column;line-height:1.2;">
+            <b style="font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:2.5px;color:#FFFFFF;">ALAKA</b>
+            <span style="font-size:9px;letter-spacing:2px;color:#8FA0B8;">CAPITAL GROUP</span>
+          </div>
+        </div>
+        <p style="font-size:13px;line-height:1.8;color:#8FA0B8;max-width:220px;">We help startups and growth-stage businesses raise capital, connect with investors, and build long-term value.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 style="font-family:'Inter',sans-serif;font-size:13px;letter-spacing:1.5px;color:#C69A3A;font-weight:500;text-transform:uppercase;margin-bottom:22px;">Quick Links</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+          <li><a href="index.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Home</a></li>
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Services</a></li>
+          <li><a href="startups.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">For Startups</a></li>
+          <li><a href="investors.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">For Investors</a></li>
+          <li><a href="insights.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Insights</a></li>
+          <li><a href="tools.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Founder Toolkit</a></li>
+          <li><a href="careers.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Careers</a></li>
+          <li><a href="contact.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Contact</a></li>
+          <li><a href="about.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 style="font-family:'Inter',sans-serif;font-size:13px;letter-spacing:1.5px;color:#C69A3A;font-weight:500;text-transform:uppercase;margin-bottom:22px;">Services</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Fundraising Advisory</a></li>
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Investor Connect</a></li>
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Financial Modeling</a></li>
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Pitch Deck Advisory</a></li>
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Valuation Support</a></li>
+        </ul>
+      </div>
+
+      <!-- Get in Touch -->
+      <div>
+        <h4 style="font-family:'Inter',sans-serif;font-size:13px;letter-spacing:1.5px;color:#C69A3A;font-weight:500;text-transform:uppercase;margin-bottom:22px;">Get in Touch</h4>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Phone -->
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(214,161,60,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C69A3A" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.6 2.1z"/></svg>
+            </span>
+            <a href="tel:+917759880916" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">+91 77598 80916</a>
+          </div>
+          <!-- Email -->
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(214,161,60,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C69A3A" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+            </span>
+            <a href="mailto:contact@alakacg.com" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">contact@alakacg.com</a>
+          </div>
+          <!-- Address -->
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(214,161,60,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C69A3A" stroke-width="1.6"><circle cx="12" cy="11" r="3"/><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/></svg>
+            </span>
+            <p style="font-size:13px;color:#8FA0B8;line-height:1.7;margin:0;">202, Applewood,<br>Gujarat 380057, India</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-newsletter">
+      <div class="footer-newsletter-text">
+        <h4>Subscribe to our Newsletter</h4>
+        <p>Fundraising insights, investor trends and market updates — delivered to your inbox.</p>
+      </div>
+      <form class="newsletter-form" data-endpoint="" novalidate>
+        <div class="newsletter-field">
+          <input type="email" name="email" placeholder="Enter your email address" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="newsletter-status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom-bar" style="display:flex;align-items:center;justify-content:space-between;padding-top:24px;flex-wrap:wrap;gap:12px;">
+      <span style="font-size:12px;color:#8FA0B8;letter-spacing:0.3px;">© 2026 Alaka Capital Group. All Rights Reserved.</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <a href="#" style="font-size:12px;color:#8FA0B8;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#8FA0B8'">Privacy Policy</a>
+        <span style="color:#8FA0B8;font-size:12px;padding:0 4px;">|</span>
+        <a href="#" style="font-size:12px;color:#8FA0B8;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#8FA0B8'">Terms of Use</a>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Disclaimer: Information on this website is for general informational purposes only and does not constitute an offer, solicitation, investment recommendation or guarantee of financing. Any engagement is subject to an agreed scope and applicable laws and regulations. Alaka Capital Group does not represent that it is a bank, broker, fund manager or regulated intermediary; regulated activities, if any, will be undertaken only where legally permitted and with the required authorisations.</p>
+  </div>
+</footer>
+
+<script>
+  const siteNav = document.querySelector('nav');
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  let lockedScrollY = 0;
+
+  function openNav() {
+    lockedScrollY = window.scrollY;
+    navLinks.classList.add('nav-open');
+    navToggle.classList.add('active');
+    navToggle.setAttribute('aria-expanded', 'true');
+    document.body.style.top = `-${lockedScrollY}px`;
+    document.body.classList.add('nav-lock');
+  }
+
+  function closeNav() {
+    if (!navLinks.classList.contains('nav-open')) return;
+    navLinks.classList.remove('nav-open');
+    navToggle.classList.remove('active');
+    navToggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('nav-lock');
+    document.body.style.top = '';
+    window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
+  }
+
+  navToggle.addEventListener('click', () => {
+    if (navLinks.classList.contains('nav-open')) {
+      closeNav();
+    } else {
+      openNav();
+    }
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', closeNav);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeNav();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeNav();
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    siteNav.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+</script>
+  <script src="newsletter.js"></script>
+  <script src="chatbot.js" defer></script>
+  <script src="site.js" defer></script>
+<script src="tools.js"></script>
+</body>
+</html>
