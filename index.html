@@ -28,7 +28,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
   <link rel="icon" type="image/png" sizes="32x32" href="logo-templates/favicon-32.png">
   <link rel="apple-touch-icon" href="logo-templates/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <script>(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("acg-motion");if(!sessionStorage.getItem("acgIntro")){d.classList.add("acg-intro");setTimeout(function(){d.classList.remove("acg-intro")},4500)}}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="style.css">
   <style>
     /* Page-specific styles - Premium White, Navy & Gold */
     .hero-stats-wrapper {
@@ -521,7 +522,81 @@
     .hero-panel-cta { display: block; text-align: center; background: var(--gold-premium); color: var(--navy-primary); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; padding: 13px 16px; border-radius: 3px; transition: background 0.2s ease, color 0.2s ease; }
     .hero-panel-cta:hover { background: #FFFFFF; }
     @media (min-width: 1061px) { .hero { min-height: 600px; } }
-    @media (max-width: 1060px) { .hero-panel { display: none; } }
+
+    /* ---------- LANDING: live network background ---------- */
+    .hero-net {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.35) 30%, #000 62%);
+              mask-image: linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(0,0,0,.35) 30%, #000 62%);
+    }
+    .hero-stats-wrapper > .hero, .landing-band { position: relative; z-index: 1; }
+
+    /* ---------- LANDING: rotating headline word ---------- */
+    .hero h1 .rot { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: .08em; background: none !important; animation: none !important; }
+    .hero h1 .rot-w {
+      grid-area: 1 / 1; color: var(--gold-premium); white-space: nowrap;
+      justify-self: start; opacity: 0; translate: 0 105%;
+      transition: translate .6s cubic-bezier(.2,.7,.2,1), opacity .45s ease, background-size .7s cubic-bezier(.65,0,.35,1) .3s;
+      background: linear-gradient(currentColor, currentColor) no-repeat 0 94% / 0% 2px !important; animation: none !important;
+    }
+    .hero h1 .rot-w.is-on { opacity: 1; translate: 0 0; background-size: 100% 2px !important; }
+    .hero h1 .rot-w.is-out { opacity: 0; translate: 0 -105%; }
+
+    /* ---------- LANDING: 60-second check in the panel ---------- */
+    .hero-panel { transition: transform .25s ease-out; will-change: transform; }
+    .qc { margin: 4px 0 16px; }
+    .qc-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .qc-row > span { font-size: 13.5px; line-height: 1.45; color: #DCE3EC; }
+    .qc-btns { display: flex; flex-shrink: 0; border: 1px solid rgba(255,255,255,.22); border-radius: 4px; overflow: hidden; }
+    .qc-btns button { border: none; background: transparent; color: #B9C5D6; font: 600 11.5px/1 var(--font-body); padding: 8px 10px; cursor: pointer; transition: background .2s, color .2s; }
+    .qc-btns button + button { border-left: 1px solid rgba(255,255,255,.22); }
+    .qc-btns button:hover { color: #FFFFFF; background: rgba(255,255,255,.08); }
+    .qc-btns button[aria-pressed="true"][data-v="1"] { background: var(--gold-premium); color: var(--navy-primary); }
+    .qc-btns button[aria-pressed="true"][data-v="0"] { background: rgba(255,255,255,.9); color: var(--navy-primary); }
+    .qc-result { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; min-height: 52px; }
+    .qc-ring { position: relative; width: 52px; height: 52px; flex-shrink: 0; }
+    .qc-ring svg { width: 100%; height: 100%; rotate: -90deg; }
+    .qc-ring circle { fill: none; stroke-width: 4; }
+    .qc-ring-bg { stroke: rgba(255,255,255,.12); }
+    .qc-ring-fg { stroke: #E4C982; stroke-linecap: round; stroke-dasharray: 119.4; stroke-dashoffset: 119.4; transition: stroke-dashoffset .7s cubic-bezier(.2,.7,.2,1); }
+    .qc-ring b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #FFFFFF; }
+    .qc-result p { font-size: 13px; line-height: 1.5; color: #B9C5D6; margin: 0; max-width: none; }
+    .qc-result.done p { color: #FFFFFF; }
+
+    /* ---------- LANDING: number band + moving strip ---------- */
+    .landing-band { max-width: 1240px; margin: 0 auto; padding: 0 2.5rem 3rem; }
+    .lb-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); background: rgba(255,255,255,.82); backdrop-filter: blur(2px); }
+    .lb-stat { padding: 22px 24px; border-left: 1px solid var(--border-color); }
+    .lb-stat:first-child { border-left: none; }
+    .lb-stat b { display: block; font-family: var(--font-heading); font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; line-height: 1; color: var(--navy-primary); font-variant-numeric: tabular-nums; }
+    .lb-stat span { display: block; margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+    .lb-marquee { overflow: hidden; padding: 16px 0 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .lb-marquee:has(.lb-track:empty) { display: none; }
+    .lb-track { display: flex; width: max-content; animation: lbScroll 48s linear infinite; }
+    .lb-marquee:hover .lb-track { animation-play-state: paused; }
+    .lb-track span { display: inline-flex; align-items: center; gap: 14px; padding-right: 14px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--navy-primary); white-space: nowrap; }
+    .lb-track span::after { content: '◆'; font-size: 8px; color: var(--gold-premium); }
+    .lb-track span.hl { color: var(--gold-premium); }
+    @keyframes lbScroll { to { translate: -50% 0; } }
+
+    @media (max-width: 1060px) {
+      .hero-panel { position: relative; right: auto; top: auto; transform: none; width: auto; max-width: 520px; margin-top: 2.5rem; padding: 24px; }
+      .lb-stats { grid-template-columns: repeat(2, 1fr); }
+      .lb-stat:nth-child(3) { border-left: none; }
+      .lb-stat:nth-child(n+3) { border-top: 1px solid var(--border-color); }
+    }
+    @media (max-width: 768px) {
+      .landing-band { padding: 0 1.5rem 2.5rem; }
+      .lb-stat { padding: 18px 16px; }
+      .hero-net { -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.25), #000 70%); mask-image: linear-gradient(180deg, rgba(0,0,0,.25), #000 70%); }
+    }
+    @media (max-width: 420px) {
+      .qc-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .lb-track { animation: none; }
+      .hero h1 .rot-w { transition: none; }
+    }
 
     /* SECTOR COVERAGE (interactive tiles + detail pop-up) */
     .sector-tile {
@@ -1043,10 +1118,11 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
 
   <!-- HERO AND STATS WRAPPER -->
   <div class="hero-stats-wrapper">
+    <canvas class="hero-net" aria-hidden="true"></canvas>
     <section class="hero" id="home">
       <div class="hero-content">
         <div class="hero-eyebrow">Capital. Connections. Growth.</div>
-        <h1>Bridging Ambition<br>With <span>Capital</span></h1>
+        <h1 aria-label="Bridging Ambition With Capital">Bridging Ambition<br>With <span class="rot" aria-hidden="true"><span class="rot-w is-on">Capital</span><span class="rot-w">Investors</span><span class="rot-w">Strategy</span><span class="rot-w">Conviction</span></span></h1>
         <p>Alaka Capital Group is a boutique investment banking and fundraising advisory firm. We help founders and
           promoters secure equity, structured debt and strategic capital, then scale alongside partners who share their conviction.</p>
         <div class="hero-btns">
@@ -1056,18 +1132,31 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
             Investors →</a>
         </div>
       </div>
-      <aside class="hero-panel" aria-label="Start here">
-        <span class="hero-panel-eyebrow">Start here</span>
+      <aside class="hero-panel" aria-label="Quick investor-readiness check">
+        <span class="hero-panel-eyebrow">Start here · 60-second check</span>
         <h2>Is your business investor&#8209;ready?</h2>
-        <ul>
-          <li><i class="ti ti-gauge"></i><span><b>Readiness Score</b>Eight questions, a score out of 100 and your top gaps.</span></li>
-          <li><i class="ti ti-chart-donut"></i><span><b>Dilution &amp; runway calculators</b>See your ownership after the round and when to start raising.</span></li>
-          <li><i class="ti ti-brand-whatsapp"></i><span><b>Talk to an advisor</b>Share your numbers with our team in one tap.</span></li>
-        </ul>
-        <a class="hero-panel-cta" href="tools.html#readiness">Take the free readiness score →</a>
+        <div class="qc" role="group" aria-label="Three quick questions">
+          <div class="qc-row"><span>Paying customers or clear traction?</span><div class="qc-btns"><button type="button" data-q="0" data-v="1" aria-pressed="false">Yes</button><button type="button" data-q="0" data-v="0" aria-pressed="false">Not yet</button></div></div>
+          <div class="qc-row"><span>Financial model and projections ready?</span><div class="qc-btns"><button type="button" data-q="1" data-v="1" aria-pressed="false">Yes</button><button type="button" data-q="1" data-v="0" aria-pressed="false">Not yet</button></div></div>
+          <div class="qc-row"><span>A pitch deck you'd show an investor today?</span><div class="qc-btns"><button type="button" data-q="2" data-v="1" aria-pressed="false">Yes</button><button type="button" data-q="2" data-v="0" aria-pressed="false">Not yet</button></div></div>
+        </div>
+        <div class="qc-result" aria-live="polite">
+          <div class="qc-ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="qc-ring-bg"/><circle cx="22" cy="22" r="19" class="qc-ring-fg"/></svg><b>0/3</b></div>
+          <p>Answer three quick questions for an instant read.</p>
+        </div>
+        <a class="hero-panel-cta" href="tools.html#readiness">Get your full readiness score →</a>
       </aside>
     </section>
 
+    <div class="landing-band">
+      <div class="lb-stats">
+        <div class="lb-stat"><b data-count="120" data-suffix="+">120+</b><span>VCs, PE funds and family offices in our network</span></div>
+        <div class="lb-stat"><b data-count="12">12</b><span>Sectors covered, with impact as our preferred focus</span></div>
+        <div class="lb-stat"><b data-count="12">12</b><span>Capital solutions, from equity to pre-IPO</span></div>
+        <div class="lb-stat"><b data-count="2">2</b><span>Offices: Ahmedabad and Indore</span></div>
+      </div>
+      <div class="lb-marquee" aria-hidden="true"><div class="lb-track"></div></div>
+    </div>
   </div>
 
   <!-- SERVICES -->
@@ -1502,6 +1591,7 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
   <script src="site.js" defer></script>
 <script src="search.js" defer></script>
   <script src="sectors.js" defer></script>
+<script src="landing.js" defer></script>
 </body>
 
 </html>

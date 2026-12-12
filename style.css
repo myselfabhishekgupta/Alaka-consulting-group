@@ -1359,3 +1359,79 @@ textarea:focus-visible,
   .logo-icon { height: 42px; }
   .logo-icon img { height: 40px; }
 }
+
+/* =====================================================================
+   PAGE-LOAD MOTION
+   html.acg-motion: set by a tiny inline script in <head> (skipped when the
+   visitor prefers reduced motion), so without JavaScript nothing is hidden.
+   html.acg-intro: one brand intro per visit; site.js lifts it once loaded.
+   ===================================================================== */
+@keyframes acgRise   { from { opacity: 0; translate: 0 22px; } to { opacity: 1; translate: 0 0; } }
+@keyframes acgSlideL { from { opacity: 0; translate: 36px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes acgNavIn  { from { opacity: 0; translate: 0 -100%; } to { opacity: 1; translate: 0 0; } }
+@keyframes acgFade   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes acgLine   { to { background-size: 100% 2px; } }
+
+html.acg-motion body > nav { animation: acgNavIn .6s cubic-bezier(.2,.7,.2,1) backwards; }
+html.acg-motion .breadcrumb { animation: acgFade .6s ease .15s backwards; }
+
+/* Hero content rises in, one element after another */
+html.acg-motion :is(.hero-content, .hero-container, .acg-hero .acg-wrap:not(.acg-hero-grid), .acg-hero-grid > div:first-child) > *,
+html.acg-motion :is(.hero-pillars-grid, .contact-channels-grid) > * {
+  animation: acgRise .75s cubic-bezier(.2,.7,.2,1) backwards;
+  animation-delay: calc(.12s + var(--acg-i, 0) * .09s);
+}
+html.acg-motion :is(.hero-content, .hero-container, .acg-hero .acg-wrap, .acg-hero-grid > div:first-child, .hero-pillars-grid, .contact-channels-grid) > :nth-child(2) { --acg-i: 1; }
+html.acg-motion :is(.hero-content, .hero-container, .acg-hero .acg-wrap, .acg-hero-grid > div:first-child, .hero-pillars-grid, .contact-channels-grid) > :nth-child(3) { --acg-i: 2; }
+html.acg-motion :is(.hero-content, .hero-container, .acg-hero .acg-wrap, .acg-hero-grid > div:first-child, .hero-pillars-grid, .contact-channels-grid) > :nth-child(4) { --acg-i: 3; }
+html.acg-motion :is(.hero-content, .hero-container, .acg-hero .acg-wrap, .acg-hero-grid > div:first-child, .hero-pillars-grid, .contact-channels-grid) > :nth-child(5) { --acg-i: 4; }
+html.acg-motion :is(.hero-content, .hero-container, .acg-hero .acg-wrap, .acg-hero-grid > div:first-child, .hero-pillars-grid, .contact-channels-grid) > :nth-child(6) { --acg-i: 5; }
+html.acg-motion :is(.hero-content, .hero-container, .acg-hero .acg-wrap, .acg-hero-grid > div:first-child, .hero-pillars-grid, .contact-channels-grid) > :nth-child(n+7) { --acg-i: 6; }
+/* cards in the hero band follow the text */
+html.acg-motion :is(.hero-pillars-grid, .contact-channels-grid) > * { animation-delay: calc(.55s + var(--acg-i, 0) * .08s); }
+html.acg-motion :is(.hero-pillars-grid, .contact-channels-grid) { animation: none !important; }
+
+/* Side panels slide in from the right */
+html.acg-motion :is(.hero-panel, .acg-hero-art) { animation: acgSlideL .9s cubic-bezier(.2,.7,.2,1) .35s backwards; }
+
+/* Gold underline sweeps under the highlighted headline words */
+html.acg-motion :is(.hero, .acg-hero) h1 :is(span, .accent) {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 96% / 0% 2px;
+  animation: acgLine .9s cubic-bezier(.65,0,.35,1) .75s forwards;
+}
+
+/* ---- Brand intro (first page of a visit) ---- */
+html.acg-intro { overflow: hidden; }
+html.acg-intro::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 100000;
+  background:
+    linear-gradient(var(--gold-premium), var(--gold-premium)) no-repeat 50% calc(50% + 74px) / 0 2px,
+    radial-gradient(#E4EAF1 1.2px, transparent 1.2px) 0 0 / 22px 22px,
+    #FFFFFF;
+  animation: acgIntroLine .8s cubic-bezier(.65,0,.35,1) .25s forwards;
+  transition: transform .75s cubic-bezier(.77,0,.18,1);
+}
+html.acg-intro::after {
+  content: 'ALAKA CAPITAL GROUP';
+  position: fixed; left: 50%; top: 50%; z-index: 100001;
+  width: 280px; margin: -92px 0 0 -140px; padding-top: 128px;
+  background: url("logo-templates/acgpng.png") 50% 0 / auto 118px no-repeat;
+  font: 600 12px/1 var(--font-body); letter-spacing: .32em; text-align: center; color: var(--navy-primary);
+  animation: acgIntroLogo .8s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes acgIntroLine { to { background-size: 150px 2px, 22px 22px, auto; } }
+@keyframes acgIntroLogo { from { opacity: 0; transform: translateY(14px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes acgIntroOut  { to { opacity: 0; transform: translateY(-28px); } }
+html.acg-intro.acg-intro-out::before { transform: translateY(-100%); }
+html.acg-intro.acg-intro-out::after { animation: acgIntroOut .35s ease forwards; }
+/* hold the page entrance until the curtain lifts */
+html.acg-intro:not(.acg-intro-out) body *,
+html.acg-intro:not(.acg-intro-out) body > nav { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.acg-motion *, html.acg-intro::before, html.acg-intro::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  html.acg-intro::before, html.acg-intro::after { display: none; }
+}

@@ -6,6 +6,24 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Brand intro (first page of a visit): keep it up for at least ~1s so it reads
+  // as deliberate, lift it once the page has loaded, then let the hero animate in.
+  const root = document.documentElement;
+  if (root.classList.contains('acg-intro')) {
+    const MIN_MS = 1100;
+    let lifted = false;
+    const lift = () => {
+      if (lifted) return;
+      lifted = true;
+      root.classList.add('acg-intro-out');
+      try { sessionStorage.setItem('acgIntro', '1'); } catch (e) { /* ignore */ }
+      setTimeout(() => root.classList.remove('acg-intro', 'acg-intro-out'), 800);
+    };
+    // The page content is parsed by the time this deferred script runs, so there
+    // is no need to wait for every image: lift as soon as the minimum has passed.
+    setTimeout(lift, Math.max(0, MIN_MS - performance.now()));
+  }
+
   // External links opened in a new tab should not get access to this window.
   document.querySelectorAll('a[target="_blank"]').forEach((a) => {
     const rel = (a.getAttribute('rel') || '').split(/\s+/);
@@ -50,7 +68,7 @@
     '.leader-card', '.process-step', '.step', '.stage-card', '.value-card', '.tk-card'
   ].join(',');
   const els = [...document.querySelectorAll(selector)].filter((el) =>
-    !el.closest('nav, footer, .modal-overlay, .acg-chat-panel') && el.getBoundingClientRect().top > window.innerHeight
+    !el.closest('nav, footer, .modal-overlay, .acg-chat-panel, .hero, .acg-hero') && el.getBoundingClientRect().top > window.innerHeight
   );
   if (!els.length) return;
 
