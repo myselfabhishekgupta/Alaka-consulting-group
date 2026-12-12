@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const WHATSAPP_NUMBER = '917759880916';
+  const EMAIL = 'contact@alakacg.com';
 
   const SECTORS = {
     saas: {
@@ -152,7 +152,7 @@
       '</div>' +
       '<div class="sector-help"><b>How Alaka Capital Group helps</b><p id="sectorHelp"></p></div>' +
       '<div class="sector-actions">' +
-        '<a class="acg-btn gold" id="sectorWa" href="https://wa.me/' + WHATSAPP_NUMBER + '" target="_blank" rel="noopener">Discuss your raise on WhatsApp →</a>' +
+        '<a class="acg-btn gold" id="sectorWa" href="mailto:' + EMAIL + '"><i class="ti ti-mail"></i> Email us about your raise →</a>' +
         '<a class="sector-link" href="tools.html#readiness">Check your readiness score →</a>' +
       '</div>' +
       '<div class="sector-nav"><button type="button" id="sectorPrev">← Previous sector</button><button type="button" id="sectorNext">Next sector →</button></div>' +
@@ -179,7 +179,7 @@
     $('sectorCapital').replaceChildren(...li(s.capital));
     $('sectorMetrics').replaceChildren(...s.metrics.map((m) => { const el = document.createElement('span'); el.textContent = m; return el; }));
     $('sectorHelp').textContent = s.help;
-    $('sectorWa').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi Alaka Capital Group, I run a business in ' + s.name + ' and would like to discuss raising capital.');
+    $('sectorWa').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Fundraising enquiry: ' + s.name) + '&body=' + encodeURIComponent('Hi Alaka Capital Group team,\n\nI run a business in ' + s.name + ' and would like to discuss raising capital.\n\nStage:\nAmount we are looking to raise:\n\nMy details:\nName:\nCompany:\nPhone:\n\nThank you.');
     card.scrollTop = 0;
   }
 

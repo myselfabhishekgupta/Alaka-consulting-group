@@ -3,11 +3,11 @@
 (function () {
   'use strict';
 
-  const WHATSAPP_NUMBER = '917759880916';
   const $ = (id) => document.getElementById(id);
   const num = (el) => { const v = parseFloat(el.value); return Number.isFinite(v) ? v : 0; };
   const pct = (v, d = 1) => (v * 100).toFixed(d).replace(/\.0$/, '') + '%';
-  const waLink = (text) => 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+  const EMAIL = 'contact@alakacg.com';
+  const mailLink = (subject, body) => 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent('Hi Alaka Capital Group team,\n\n' + body + '\n\nMy details:\nName:\nCompany:\nPhone:\n\nThank you.');
   const track = (name, params) => { try { if (window.gtag) window.gtag('event', name, Object.assign({ event_category: 'founder_toolkit' }, params || {})); } catch (e) { /* ignore */ } };
 
   // Indian-style money formatting from a value in ₹ Lakh.
@@ -171,7 +171,7 @@
     cta.hidden = !complete;
     if (complete) {
       const weak = gaps.map((g) => g.key).join(', ') || 'none';
-      $('rdWa').href = waLink('Hi Alaka Capital Group, I took the Fundraising Readiness Score on your website and scored ' + score + '/100 (' + band + '). Gaps flagged: ' + weak + '. I would like to discuss next steps.');
+      $('rdWa').href = mailLink('Fundraising Readiness Score: ' + score + '/100', 'I took the Fundraising Readiness Score on your website.\n\nScore: ' + score + '/100 (' + band + ')\nGaps flagged: ' + weak + '\n\nI would like to discuss next steps for our fundraise.');
       if (!renderReadiness.tracked) { renderReadiness.tracked = true; track('readiness_complete', { score: score }); }
     }
   }
@@ -223,7 +223,7 @@
     else if (invPct < 0.1) msg += ' This is a light round. Check it funds enough runway to hit the milestones for your next raise.';
     $('dlInsight').textContent = msg;
 
-    $('dlWa').href = waLink('Hi Alaka Capital Group, I used your dilution calculator: raising ' + fmtCr(inv) + ' at ' + fmtCr(pre) + ' pre-money with a ' + pct(esop) + ' ESOP pool, founders go from ' + pct(f0, 0) + ' to ' + pct(fAfter) + '. Can we discuss structuring this round?');
+    $('dlWa').href = mailLink('Round structuring: raising ' + fmtCr(inv) + ' at ' + fmtCr(pre) + ' pre-money', 'I used the Dilution Calculator on your website.\n\nPre-money valuation: ' + fmtCr(pre) + '\nAmount being raised: ' + fmtCr(inv) + '\nNew ESOP pool: ' + pct(esop) + '\nFounders: ' + pct(f0, 0) + ' today, ' + pct(fAfter) + ' after the round\n\nCan we discuss structuring this round?');
   }
   Object.values(dl).forEach((el) => el.addEventListener('input', renderDilution));
 
@@ -273,7 +273,7 @@
     $('rwExplain').textContent = 'Suggested round = ' + target + ' months of burn (' + fmtLakh(burn) + '/month) plus a ' + pct(buffer, 0) +
       ' buffer, minus the ' + fmtLakh(cashAtClose) + ' you are likely to still have when the round closes in ' + close + ' months.';
 
-    $('rwWa').href = waLink('Hi Alaka Capital Group, I used your runway planner: ' + fmtLakh(cash) + ' in the bank, burning ' + fmtLakh(burn) + '/month (' + runway.toFixed(1) + ' months runway). The suggested round is ' + fmtLakh(round) + ' for ' + target + ' months of runway. Can we talk about planning this raise?');
+    $('rwWa').href = mailLink('Planning our raise: ' + fmtLakh(round) + ' round', 'I used the Runway & Round-Size Planner on your website.\n\nCash in bank: ' + fmtLakh(cash) + '\nMonthly burn: ' + fmtLakh(burn) + '\nCurrent runway: ' + runway.toFixed(1) + ' months\nSuggested round: ' + fmtLakh(round) + ' for ' + target + ' months of runway\n\nCan we talk about planning this raise?');
   }
   Object.values(rw).forEach((el) => el.addEventListener('input', renderRunway));
 

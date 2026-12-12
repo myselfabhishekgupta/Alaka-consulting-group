@@ -273,6 +273,7 @@
   .acg-chat-body{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
   .acg-msg{max-width:85%;padding:8px 11px;border-radius:8px;font-size:13.5px;line-height:1.5;color:#172B45;box-shadow:0 1px 1px rgba(0,0,0,.08);word-wrap:break-word}
   .acg-msg.bot{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+  .acg-wa-preview{margin:8px 0;padding:9px 11px;background:#DCF8C6;border-radius:8px;font-size:12.5px;line-height:1.5;color:#111;white-space:normal;word-break:break-word}
   .acg-msg.user{background:#DCF8C6;align-self:flex-end;border-top-right-radius:2px}
   .acg-msg ul,.acg-msg ol{margin:6px 0 2px;padding-left:18px}
   .acg-msg li{margin:2px 0}
@@ -335,15 +336,69 @@
   const form = panel.querySelector('.acg-chat-form');
   const input = form.querySelector('input');
   const waBtn = panel.querySelector('.acg-chat-wa');
-  let lastQuestion = '';
   let started = false;
 
-  function waLink(question) {
-    const page = document.title.replace(/^Alaka Capital Group\s*[|–-]?\s*/i, '') || 'Home';
-    let text = 'Hi Alaka Capital Group, I\'m reaching out from your website (' + page + ' page).';
-    if (question) text += '\n\nMy question: ' + question;
-    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+  // What the visitor explored, used to pre-write the WhatsApp message.
+  const TOPIC_LABELS = {
+    about: 'About ACG', founder: 'Leadership', services: 'Your services', fundraising: 'Raising funds',
+    stages: 'Funding stages', eligibility: 'Eligibility', documents: 'Documents needed', process: 'Your process',
+    timeline: 'Timelines', fees: 'Fees', guarantee: 'Funding outcomes', pitchdeck: 'Pitch deck',
+    valuation: 'Valuation', investorconnect: 'Investor introductions', instruments: 'Funding instruments',
+    debt: 'Debt funding', ma: 'M&A', secondary: 'IPO & secondaries', transaction: 'Deal support',
+    investors: 'Investor services', sectors: 'Sectors & impact focus', confidential: 'Confidentiality',
+    regulated: 'Regulation', careers: 'Careers', contact: 'Contact details', schedule: 'Scheduling a call',
+    location: 'Office locations', hours: 'Office hours', tools: 'Founder tools', insights: 'Insights'
+  };
+  const convo = { topics: [], questions: [] };
+  let visitorName = '';
+  let awaitingName = false;
+
+  // Turns "my name is priya sharma" into "Priya Sharma"; returns '' if the reply looks like a question instead.
+  const NOT_NAME_RE = /^(what|how|why|when|where|who|which|can|could|do|does|did|is|are|will|would|should|tell|i want|i need|we|looking|fees?|price|cost|funding|raise|invest)\b/i;
+  function parseName(text) {
+    let s = text.trim().replace(/^(hi|hello|hey|hii|namaste)\b[\s,!.]*/i, '')
+      .replace(/^(my name is|my name's|myself|i am|i'm|im|this is|it's|its|name is|name)\b[\s:,-]*/i, '')
+      .replace(/[.!,]+$/, '').trim();
+    if (!s || /[?@\d]/.test(text) || NOT_NAME_RE.test(s) || HANDOFF_RE.test(text)) return '';
+    if (!/^[\p{L}][\p{L} .'-]{0,39}$/u.test(s) || s.split(/\s+/).length > 4) return '';
+    const words = s.toLowerCase().split(/\s+/);
+    if (TOPICS.some((t) => !['greeting', 'thanks', 'founder'].includes(t.id) && t.keywords.some((k) => words.includes(k.toLowerCase())))) return '';
+    return s.toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
   }
+  const GREETING_CHIPS = ['Our services', 'Raise funding', 'Founder tools', 'For investors', 'Fees', 'Contact details'];
+  function greetByName() {
+    addBot('Nice to meet you, <b>' + esc(visitorName) + '</b>! 👋 I can answer questions about our services, fundraising, investors, careers and how to reach us. What would you like to know?', GREETING_CHIPS);
+  }
+  function endNameStep() {
+    awaitingName = false;
+    input.placeholder = 'Type your question…';
+  }
+  const MAX_QUESTIONS = 6;
+
+  function noteTopic(id) {
+    const label = TOPIC_LABELS[id];
+    if (label && !convo.topics.includes(label)) convo.topics.push(label);
+  }
+  function noteQuestion(q) {
+    const clean = q.replace(/\s+/g, ' ').trim();
+    if (!clean || convo.questions.some((x) => x.toLowerCase() === clean.toLowerCase())) return;
+    convo.questions.push(clean);
+    if (convo.questions.length > MAX_QUESTIONS) convo.questions.shift();
+  }
+
+  function waText() {
+    let text = 'Hi Alaka Capital Group, ' + (visitorName ? 'I\'m ' + visitorName + '. I ' : 'I ') + 'was chatting with the assistant on your website.';
+    if (convo.topics.length) text += '\n\nI\'m interested in: ' + convo.topics.join(', ') + '.';
+    if (convo.questions.length) text += '\n\nMy questions:\n' + convo.questions.map((q) => '• ' + q).join('\n');
+    if (!convo.topics.length && !convo.questions.length) text += '\n\nI\'d like to speak with your team.';
+    text += visitorName ? '\n\nCompany:' : '\n\nName:\nCompany:';
+    return text;
+  }
+  function waLink() {
+    return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waText());
+  }
+  function refreshWa() { waBtn.href = waLink(); }
+  const esc = (s) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
   function track(name) {
     try { if (window.gtag) window.gtag('event', name, { event_category: 'chatbot' }); } catch (e) { /* ignore */ }
@@ -386,28 +441,49 @@
     }, 450);
   }
 
-  function handoff(question) {
-    addBot('Sure! Tap <b>Chat on WhatsApp</b> below to message our team directly' + (question ? '. Your question will be included' : '') + '. You can also call <a href="tel:+' + WHATSAPP_NUMBER + '">' + PHONE_DISPLAY + '</a>.', ['Contact details', 'Office hours']);
+  function handoff() {
+    refreshWa();
+    const hasConvo = convo.topics.length || convo.questions.length;
+    addBot((hasConvo
+      ? 'Sure' + (visitorName ? ', ' + esc(visitorName) : '') + '! I\'ve written a WhatsApp message that sums up our conversation:<div class="acg-wa-preview">' + esc(waText()).replace(/\n/g, '<br>') + '</div>Tap <b>Chat on WhatsApp</b> below, add ' + (visitorName ? 'your company' : 'your name') + ' and press send. You can edit it before sending.'
+      : 'Sure! Tap <b>Chat on WhatsApp</b> below to message our team directly.') +
+      ' You can also call <a href="tel:+' + WHATSAPP_NUMBER + '">' + PHONE_DISPLAY + '</a>.', ['Contact details', 'Office hours']);
   }
 
-  function respond(topicId, question) {
-    if (topicId === 'handoff') return handoff(question);
+  function respond(topicId) {
+    if (topicId === 'handoff') return handoff();
+    noteTopic(topicId);
+    refreshWa();
     const t = TOPICS.find((x) => x.id === topicId);
     if (t) addBot(t.answer, t.chips);
   }
 
   function onChip(label) {
     addUser(label);
-    respond(CHIP_MAP[label] || 'services', lastQuestion);
+    if (awaitingName) {
+      endNameStep();
+      if (label === 'Skip') return addBot('No problem! I can answer questions about our services, fundraising, investors, careers and how to reach us. What would you like to know?', GREETING_CHIPS);
+    }
+    respond(CHIP_MAP[label] || 'services');
   }
+
+  // "Talk to the team", "send this on WhatsApp", "connect me with someone"…
+  const HANDOFF_RE = /\b(talk|speak|chat|connect|put me through)\b.{0,25}\b(team|someone|somebody|person|human|agent|expert|advisor|adviser|you)\b|\bwhats ?app\b|\bsend (a |this |my |the )?(message|msg|enquiry|inquiry)\b|\b(message|call) (me|you|the team)\b|\bcontact me\b|\breal person\b/i;
 
   function onAsk(text) {
     addUser(text);
-    lastQuestion = text;
-    waBtn.href = waLink(lastQuestion);
+    if (awaitingName) {
+      const name = parseName(text);
+      if (name) { visitorName = name; endNameStep(); refreshWa(); track('chatbot_name'); return greetByName(); }
+      if (/^(hi|hello|hey|hii|namaste)[\s!.]*$/i.test(text.trim())) return addBot('Hello! 😊 What\'s your name?', ['Skip']);
+      endNameStep();
+    }
     track('chatbot_question');
+    if (HANDOFF_RE.test(text)) return respond('handoff');
     const t = findTopic(text);
-    if (t) respond(t.id, text);
+    if (!t || !['greeting', 'thanks'].includes(t.id)) noteQuestion(text);
+    refreshWa();
+    if (t) respond(t.id);
     else addBot(FALLBACK, FALLBACK_CHIPS);
   }
 
@@ -421,7 +497,9 @@
     try { sessionStorage.setItem('acgChatSeen', '1'); } catch (e) { /* ignore */ }
     if (!started) {
       started = true;
-      respond('greeting');
+      awaitingName = true;
+      input.placeholder = 'Type your name…';
+      addBot('Hello! 👋 I\'m the Alaka Capital Group assistant. Before we begin, <b>may I know your name?</b>', ['Skip']);
       track('chatbot_open');
     }
     if (window.matchMedia('(min-width: 521px)').matches) setTimeout(() => input.focus(), 250);
@@ -433,8 +511,8 @@
     fab.setAttribute('aria-expanded', 'false');
   }
 
-  waBtn.href = waLink('');
-  waBtn.addEventListener('click', () => track('whatsapp_click'));
+  refreshWa();
+  waBtn.addEventListener('click', () => { refreshWa(); track('whatsapp_click'); });
   fab.addEventListener('click', () => (panel.classList.contains('open') ? close() : open()));
   teaser.addEventListener('click', open);
   panel.querySelector('.acg-chat-close').addEventListener('click', close);
