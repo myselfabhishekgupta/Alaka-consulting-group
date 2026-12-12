@@ -810,6 +810,23 @@
       }
     }
 
+    .sector-featured {
+      background: linear-gradient(155deg, #0B1F3A, #173F6B);
+      border-color: var(--gold-premium);
+      border-left-color: var(--gold-premium);
+      position: relative;
+      box-shadow: 0 14px 34px rgba(11, 31, 58, 0.18);
+    }
+    .sector-featured .sector-name { color: #FFFFFF; }
+    .sector-featured .sector-desc { color: #C5D0DD; }
+    .sector-featured .sector-more { color: #E4C982; }
+    .sector-featured .sector-icon { background: var(--gold-premium); color: var(--navy-primary); }
+    .sector-featured:hover .sector-icon { background: #FFFFFF; }
+    .sector-badge { position: absolute; top: 14px; right: 14px; display: inline-flex; align-items: center; gap: 5px; background: var(--gold-premium); color: var(--navy-primary); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border-radius: 12px; }
+    .sector-badge i { font-size: 11px; }
+    .impact-hl { color: var(--gold-premium); font-weight: 600; }
+    .sector-modal .modal-badge { display: inline-flex; align-items: center; gap: 5px; margin-left: 10px; vertical-align: middle; background: var(--gold-premium); color: var(--navy-primary); font-family: var(--font-body); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 9px; border-radius: 12px; }
+
     /* FOUNDER TOOLKIT */
     .toolkit-band {
       background: radial-gradient(ellipse at 90% 10%, rgba(198, 154, 58, 0.12), transparent 40%), linear-gradient(180deg, #F7F9FC, #FFFFFF);
@@ -1151,8 +1168,15 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
     <div class="acg-wrap">
       <div class="acg-head"><span class="acg-eyebrow">Sector Coverage</span>
         <h2>Perspectives Across Evolving Sectors</h2>
-        <p>We follow established industries and emerging themes alike, building a working knowledge of the economics, regulation and investor appetite that shape each one. Select a sector to see what drives it, what investors look for and how companies in it raise capital.</p></div>
+        <p>We follow established industries and emerging themes alike, building a working knowledge of the economics, regulation and investor appetite that shape each one. Impact enterprises are our <b class="impact-hl">preferred focus</b>. Select a sector to see what drives it, what investors look for and how companies in it raise capital.</p></div>
       <div class="acg-tiles sector-grid">
+        <button type="button" class="acg-tile sector-tile sector-featured" data-sector="impact" aria-haspopup="dialog">
+          <span class="sector-badge"><i class="ti ti-star-filled"></i>Preferred Focus</span>
+          <span class="sector-icon"><i class="ti ti-world-heart"></i></span>
+          <span class="sector-name">Impact Enterprises</span>
+          <span class="sector-desc">Our core focus: businesses delivering measurable social and environmental outcomes.</span>
+          <span class="sector-more">Explore our impact focus →</span>
+        </button>
         <button type="button" class="acg-tile sector-tile" data-sector="saas" aria-haspopup="dialog">
           <span class="sector-icon"><i class="ti ti-cloud-computing"></i></span>
           <span class="sector-name">Technology &amp; SaaS</span>
@@ -1217,12 +1241,6 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
           <span class="sector-icon"><i class="ti ti-building-skyscraper"></i></span>
           <span class="sector-name">Real Estate &amp; PropTech</span>
           <span class="sector-desc">Development, managed spaces and property technology.</span>
-          <span class="sector-more">Explore sector →</span>
-        </button>
-        <button type="button" class="acg-tile sector-tile" data-sector="impact" aria-haspopup="dialog">
-          <span class="sector-icon"><i class="ti ti-world-heart"></i></span>
-          <span class="sector-name">Impact Enterprises</span>
-          <span class="sector-desc">Businesses delivering measurable social and environmental outcomes.</span>
           <span class="sector-more">Explore sector →</span>
         </button>
       </div>

@@ -121,10 +121,11 @@
       icon: 'ti-world-heart',
       overview: 'Businesses that deliver measurable social or environmental outcomes as part of their model, such as financial inclusion, affordable healthcare, livelihoods and access to essential services.',
       drivers: ['Growth of impact funds and development finance', 'Corporate social investment', 'Demand for affordable services in underserved markets'],
-      investors: ['Impact measured with clear, credible metrics', 'A path to financial sustainability', 'Governance and transparency', 'Scalability without diluting impact'],
-      capital: ['Impact investors and development finance institutions', 'Blended finance and first-loss capital', 'Grants for pilots and research', 'Patient equity and quasi-equity'],
+      investors: ['Impact measured with clear, credible metrics (aligned to frameworks such as the SDGs or IRIS+)', 'A path to financial sustainability', 'Governance and transparency', 'Scalability without diluting impact'],
+      capital: ['Impact investors and development finance institutions', 'CSR-aligned and philanthropic capital', 'Blended finance and first-loss capital', 'Grants for pilots and research', 'Patient equity and quasi-equity'],
       metrics: ['Beneficiaries reached', 'Outcome metrics specific to your mission', 'Unit economics and path to breakeven', 'Cost per outcome', 'Retention of beneficiaries'],
-      help: 'We help you measure and present impact alongside financials, identify blended and patient capital, and structure raises that keep the mission intact.'
+      preferred: true,
+      help: 'Impact is our preferred focus. We work closely with impact founders to define credible outcome metrics, present impact and financial returns as one investment story, and reach impact funds, development finance institutions, family offices and CSR-aligned capital. We structure raises, including blended and patient capital, so that growth never comes at the cost of the mission.'
     }
   };
 
@@ -171,6 +172,7 @@
     currentKey = key;
     $('sectorIcon').className = 'ti ' + s.icon;
     $('sectorTitle').textContent = s.name;
+    if (s.preferred) { const b = document.createElement('span'); b.className = 'modal-badge'; b.textContent = '★ Preferred Focus'; $('sectorTitle').appendChild(b); }
     $('sectorOverview').textContent = s.overview;
     $('sectorDrivers').replaceChildren(...li(s.drivers));
     $('sectorInvestors').replaceChildren(...li(s.investors));

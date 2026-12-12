@@ -127,6 +127,53 @@
       .tk-opt { margin-left: 0; }
       .tk-stats b { font-size: 19px; }
     }
+    /* USER MANUAL */
+    .tk-guide { border: 1px solid var(--border-light, #E5E7EB); border-left: 3px solid var(--gold-premium); background: #FFFFFF; margin: -8px 0 26px; }
+    .tk-guide > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 18px; font-weight: 600; font-size: 15px; color: var(--navy-primary); }
+    .tk-guide > summary::-webkit-details-marker { display: none; }
+    .tk-guide > summary::after { content: '+'; margin-left: auto; font-size: 20px; line-height: 1; color: var(--gold-premium); }
+    .tk-guide[open] > summary::after { content: '−'; }
+    .tk-guide > summary i { color: var(--gold-premium); font-size: 19px; }
+    .tk-guide > summary span { font-weight: 400; font-size: 13px; color: var(--text-secondary); }
+    .tk-guide-body { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px; padding: 4px 18px 18px; border-top: 1px solid var(--border-light, #E5E7EB); }
+    .tk-guide-wide { grid-column: 1 / -1; }
+    .tk-guide h4 { font-family: var(--font-body); font-weight: 700; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-premium); margin: 16px 0 8px; }
+    .tk-guide p, .tk-guide li, .tk-guide dd { font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+    .tk-guide ol, .tk-guide ul { padding-left: 20px; display: grid; gap: 5px; }
+    .tk-guide b, .tk-guide dt { color: var(--navy-primary); }
+    .tk-guide dt { font-weight: 600; font-size: 14px; margin-top: 8px; }
+    .tk-guide dd { margin: 2px 0 0; }
+    .tk-bands { list-style: none; padding-left: 0 !important; }
+    .tk-bands b { display: block; font-size: 13px; }
+    .tk-bands b.good, .tk-dot.good { color: #15803D; } .tk-bands b.mid, .tk-dot.mid { color: #B45309; } .tk-bands b.low, .tk-dot.low { color: #B91C1C; }
+    .tk-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: currentColor; margin: 0 6px 0 10px; vertical-align: middle; }
+    .tk-dot:first-child { margin-left: 0; }
+    .tk-manual-link { margin-top: 26px; font-size: 14px; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .tk-manual-link i { color: var(--gold-premium); font-size: 18px; }
+    .tk-manual-link a { color: var(--navy-primary); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold-premium); text-underline-offset: 3px; }
+    .tk-man-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .tk-man-card { background: #FFFFFF; border: 1px solid var(--border-light, #E5E7EB); border-top: 3px solid var(--gold-premium); padding: 24px; }
+    .tk-man-card h3, .tk-man-h { display: flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-size: 20px; font-weight: 600; color: var(--navy-primary); margin-bottom: 12px; }
+    .tk-man-card h3 i { color: var(--gold-premium); font-size: 22px; }
+    .tk-man-card p, .tk-man-card li { font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+    .tk-man-card p + p, .tk-man-card ol + p { margin-top: 10px; }
+    .tk-man-card ol { padding-left: 20px; display: grid; gap: 6px; }
+    .tk-man-card a { color: var(--navy-primary); font-weight: 600; }
+    .tk-man-split { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; margin-top: 44px; }
+    .tk-glossary { background: #FFFFFF; border: 1px solid var(--border-light, #E5E7EB); padding: 8px 20px; }
+    .tk-glossary dt { font-weight: 600; color: var(--navy-primary); font-size: 14px; padding-top: 12px; }
+    .tk-glossary dd { margin: 2px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--border-light, #E5E7EB); font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .tk-glossary dd:last-child { border-bottom: none; }
+    .tk-faq details { background: #FFFFFF; border: 1px solid var(--border-light, #E5E7EB); margin-bottom: 8px; }
+    .tk-faq summary { cursor: pointer; list-style: none; padding: 14px 44px 14px 18px; font-weight: 600; font-size: 15px; color: var(--navy-primary); position: relative; }
+    .tk-faq summary::-webkit-details-marker { display: none; }
+    .tk-faq summary::after { content: '+'; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--gold-premium); }
+    .tk-faq details[open] summary::after { content: '−'; }
+    .tk-faq details p { padding: 0 18px 16px; font-size: 14px; line-height: 1.7; color: var(--text-secondary); }
+    @media (max-width: 900px) {
+      .tk-man-grid, .tk-man-split, .tk-guide-body { grid-template-columns: 1fr; }
+      .tk-man-split { gap: 28px; }
+    }
   </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQRPEJ8D8S"></script>
@@ -214,6 +261,38 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
         <h2>Fundraising Readiness Score</h2>
         <p>Answer eight questions investors test in almost every first meeting. You'll get a score out of 100 and the gaps worth closing first.</p>
       </div>
+      <details class="tk-guide" id="guide-readiness">
+        <summary><i class="ti ti-book-2"></i>How to use this tool <span>Steps, field guide and a worked example</span></summary>
+        <div class="tk-guide-body">
+          <div class="tk-guide-col">
+            <h4>Steps</h4>
+            <ol>
+              <li>Read each of the eight questions and pick the option that best describes your business <b>today</b>, not where you expect to be.</li>
+              <li>Your score and gauge update after every answer. The progress bar shows how many you've answered.</li>
+              <li>Once all eight are answered, read the <b>Close these gaps first</b> list. It shows up to three of your weakest areas, weakest first.</li>
+              <li>Tap <b>Discuss my score on WhatsApp</b> to send your score and gaps to our team, or register your startup.</li>
+            </ol>
+          </div>
+          <div class="tk-guide-col">
+            <h4>How the score works</h4>
+            <ul>
+              <li>Each question has four options worth 0, 1, 2 and 3 points, from the first option to the last.</li>
+              <li>Score = points earned ÷ points possible × 100, so a partial quiz still gives a fair interim score.</li>
+              <li>Any question where you picked one of the first two options counts as a <b>gap</b>.</li>
+            </ul>
+            <h4>Reading your result</h4>
+            <ul class="tk-bands">
+              <li><b class="good">75–100 · Investor-ready</b> Focus on positioning, valuation and running a competitive process.</li>
+              <li><b class="mid">45–74 · Almost there</b> Close the flagged gaps before you start outreach.</li>
+              <li><b class="low">0–44 · Building foundations</b> Build traction and the basics first; raising too early can cost you valuation.</li>
+            </ul>
+          </div>
+          <div class="tk-guide-col tk-guide-wide">
+            <h4>Tip</h4>
+            <p>Be honest. The score is only for you: nothing is saved or sent unless you tap the WhatsApp button. Retake it every quarter to track progress.</p>
+          </div>
+        </div>
+      </details>
       <div class="tk-grid">
         <form class="tk-card" id="readinessForm">
           <div class="tk-progress"><div class="tk-progress-bar" id="rdProgress"></div></div>
@@ -245,6 +324,40 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
         <h2>Dilution &amp; Cap Table Calculator</h2>
         <p>See what a priced round does to your ownership, including the effect of creating or topping up an ESOP pool before the round.</p>
       </div>
+      <details class="tk-guide" id="guide-dilution">
+        <summary><i class="ti ti-book-2"></i>How to use this tool <span>Steps, field guide and a worked example</span></summary>
+        <div class="tk-guide-body">
+          <div class="tk-guide-col">
+            <h4>Field guide</h4>
+            <dl>
+              <dt>Pre-money valuation (₹ Crore)</dt><dd>What the company is valued at before the new money comes in. Use the figure in your term sheet or the range you're targeting.</dd>
+              <dt>Amount being raised (₹ Crore)</dt><dd>The total new investment in this round, from all investors combined.</dd>
+              <dt>Founders' ownership today (%)</dt><dd>The combined stake all founders hold right now, on a fully diluted basis.</dd>
+              <dt>New ESOP pool (% of post-money)</dt><dd>Employee share options created or topped up as part of this round. Set it to 0% if there's no new pool.</dd>
+            </dl>
+          </div>
+          <div class="tk-guide-col">
+            <h4>How it's calculated</h4>
+            <ul>
+              <li><b>Post-money</b> = pre-money + amount raised.</li>
+              <li><b>Investor stake</b> = amount raised ÷ post-money.</li>
+              <li><b>Founders after</b> = founders today × (1 − investor stake − new ESOP pool).</li>
+              <li><b>Value of founder stake</b> = founders after × post-money.</li>
+            </ul>
+            <h4>Worked example (the default values)</h4>
+            <p>₹40 Cr pre-money, raising ₹8 Cr, founders at 85%, 5% new ESOP pool:</p>
+            <ul>
+              <li>Post-money = ₹48 Cr; investor stake = 8 ÷ 48 = <b>16.7%</b></li>
+              <li>Founders after = 85% × (1 − 16.7% − 5%) = <b>66.6%</b></li>
+              <li>Founder stake value ≈ <b>₹32 Cr</b>, against ₹34 Cr (85% of ₹40 Cr) before the round. Your percentage falls, but the company now has ₹8 Cr of new capital to grow with.</li>
+            </ul>
+          </div>
+          <div class="tk-guide-col tk-guide-wide">
+            <h4>Tip</h4>
+            <p>Drag the sliders to compare scenarios side by side: a higher valuation, a smaller raise, or negotiating the ESOP pool down are the three main levers for protecting founder ownership.</p>
+          </div>
+        </div>
+      </details>
       <div class="tk-grid">
         <form class="tk-card" id="dilutionForm">
           <div class="tk-field">
@@ -295,6 +408,40 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
         <h2>Runway &amp; Round-Size Planner</h2>
         <p>Find out how long your cash lasts, when to start raising, and a round size that funds your target runway with a safety buffer.</p>
       </div>
+      <details class="tk-guide" id="guide-runway">
+        <summary><i class="ti ti-book-2"></i>How to use this tool <span>Steps, field guide and a worked example</span></summary>
+        <div class="tk-guide-body">
+          <div class="tk-guide-col">
+            <h4>Field guide</h4>
+            <dl>
+              <dt>Cash in bank today (₹ Lakh)</dt><dd>All cash and liquid deposits the company can use. 100 Lakh = ₹1 Crore.</dd>
+              <dt>Net monthly burn (₹ Lakh / month)</dt><dd>Monthly cash going out minus cash coming in. Use an average of the last three months. Enter 0 if you're cash-flow positive.</dd>
+              <dt>Runway the new round should buy (months)</dt><dd>How long the new money should last. 18–24 months is typical, enough to hit the milestones for your next round.</dd>
+              <dt>Expected time to close (months)</dt><dd>From first investor meeting to money in the bank. Plan for 4–6 months; it often takes longer.</dd>
+              <dt>Safety buffer on burn (%)</dt><dd>Extra headroom for hiring, delays or higher costs. 20–30% is prudent.</dd>
+            </dl>
+          </div>
+          <div class="tk-guide-col">
+            <h4>How it's calculated</h4>
+            <ul>
+              <li><b>Current runway</b> = cash ÷ monthly burn.</li>
+              <li><b>Start raising by</b> = the date when runway left equals time to close + 3 months of headroom.</li>
+              <li><b>Suggested round</b> = burn × target months × (1 + buffer), minus the cash you'll still have when the round closes.</li>
+            </ul>
+            <h4>Worked example (the default values)</h4>
+            <p>₹120 L cash, ₹15 L/month burn, 24-month target, 6 months to close, 25% buffer:</p>
+            <ul>
+              <li>Runway = 120 ÷ 15 = <b>8 months</b>, which is less than 6 + 3, so the tool says <b>start raising now</b>.</li>
+              <li>Cash left at close = 120 − (15 × 6) = ₹30 L</li>
+              <li>Round = 15 × 24 × 1.25 − 30 = <b>₹4.2 Cr</b></li>
+            </ul>
+          </div>
+          <div class="tk-guide-col tk-guide-wide">
+            <h4>The coloured alert</h4>
+            <p><b class="tk-dot good"></b>Green: you have time to prepare. <b class="tk-dot mid"></b>Amber: start raising now. <b class="tk-dot low"></b>Red: cash runs out before a typical round closes, so look at cutting burn, bridge funding or venture debt as well.</p>
+          </div>
+        </div>
+      </details>
       <div class="tk-grid">
         <form class="tk-card" id="runwayForm">
           <div class="tk-field">
@@ -337,11 +484,74 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
       </div>
     </div>
 
+    <p class="tk-manual-link"><i class="ti ti-help-circle"></i>New to these tools? Read the <a href="#manual">Founder Toolkit user manual</a>.</p>
+
     <p class="acg-note tk-disclaimer">These tools give simplified, illustrative estimates for discussion only. They are not financial, legal, tax or investment advice, and real terms depend on your business, investors and documentation. Nothing you enter is stored or sent anywhere unless you choose to message us.</p>
   </div>
 </section>
 
-<section class="acg-section alt">
+<section class="acg-section alt" id="manual">
+  <div class="acg-wrap">
+    <div class="acg-head"><span class="acg-eyebrow">User Manual</span>
+      <h2>Getting the Most From the Founder Toolkit</h2>
+      <p>Everything you need to use the three tools with confidence: where to start, what each number means and how to act on the results.</p></div>
+
+    <div class="tk-man-grid">
+      <article class="tk-man-card">
+        <h3><i class="ti ti-player-play"></i>Getting started</h3>
+        <ol>
+          <li>Pick a tool using the tabs at the top. On a keyboard, use the ← and → arrow keys to move between tabs.</li>
+          <li>Fill in the fields on the left. Results on the right update instantly; there's no submit button.</li>
+          <li>Open <b>How to use this tool</b> inside any tool for a field guide and worked example.</li>
+          <li>When you're happy with the numbers, use the gold button to discuss them with our team on WhatsApp. Your inputs are pre-filled in the message.</li>
+        </ol>
+      </article>
+      <article class="tk-man-card">
+        <h3><i class="ti ti-route"></i>Suggested order</h3>
+        <ol>
+          <li><a href="#readiness">Readiness Score</a>: are you ready to raise at all?</li>
+          <li><a href="#runway">Runway Planner</a>: when should you raise, and how much?</li>
+          <li><a href="#dilution">Dilution Calculator</a>: what will that round cost you in ownership?</li>
+        </ol>
+        <p>Each tool has its own link (for example <b>alakacg.com/tools.html#runway</b>) that you can bookmark or share with your co-founders.</p>
+      </article>
+      <article class="tk-man-card">
+        <h3><i class="ti ti-shield-lock"></i>Privacy</h3>
+        <p>All calculations run in your browser. Nothing you enter is stored, tracked or sent to us. Information is shared only when you choose to tap a WhatsApp button, and you can edit that message before sending.</p>
+        <p>Refreshing the page resets every tool to its default values.</p>
+      </article>
+    </div>
+
+    <div class="tk-man-split">
+      <div>
+        <h3 class="tk-man-h">Glossary</h3>
+        <dl class="tk-glossary">
+          <dt>Pre-money valuation</dt><dd>The company's value before new investment.</dd>
+          <dt>Post-money valuation</dt><dd>Pre-money plus the new investment.</dd>
+          <dt>Dilution</dt><dd>The reduction in existing shareholders' percentage ownership when new shares are issued.</dd>
+          <dt>ESOP pool</dt><dd>Shares set aside as stock options for current and future employees.</dd>
+          <dt>Burn rate</dt><dd>Net cash the business spends each month.</dd>
+          <dt>Runway</dt><dd>How many months the business can operate before cash runs out at the current burn.</dd>
+          <dt>Lakh / Crore</dt><dd>₹1 Lakh = ₹1,00,000. ₹1 Crore = 100 Lakh = ₹1,00,00,000.</dd>
+        </dl>
+      </div>
+      <div>
+        <h3 class="tk-man-h">Frequently asked questions</h3>
+        <div class="tk-faq">
+          <details><summary>How accurate are the results?</summary><p>They use standard, simplified formulas and are good for planning and for preparing investor conversations. Real rounds involve details the tools leave out, such as convertible notes, option exercise, liquidation preferences and anti-dilution terms.</p></details>
+          <details><summary>Why does the dilution calculator count the ESOP pool against founders?</summary><p>Investors usually ask for the pool to be created before their money comes in, so it dilutes existing shareholders but not the new investor. If your investor agreed otherwise, set the ESOP slider to 0%.</p></details>
+          <details><summary>Why does the runway planner add 3 extra months?</summary><p>Rounds rarely close on schedule. Starting your raise with at least three months of headroom beyond the expected closing time keeps you negotiating from strength, not urgency.</p></details>
+          <details><summary>What if my burn is zero or negative?</summary><p>Enter 0. The planner will show that the business is self-funding, so raising becomes a growth decision rather than a survival one.</p></details>
+          <details><summary>Can I use the tools on my phone?</summary><p>Yes. Every tool works on phones and tablets, and the tabs stack vertically on small screens.</p></details>
+          <details><summary>Is the readiness score shared with investors?</summary><p>No. It's private to you. Our team only sees it if you send it to us on WhatsApp.</p></details>
+          <details><summary>The numbers look wrong. What should I check?</summary><p>Check the units first: valuations are in ₹ Crore, while cash and burn are in ₹ Lakh. Then check that founders' ownership reflects all founders combined. If something still looks off, message us on WhatsApp.</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="acg-section">
   <div class="acg-wrap">
     <div class="acg-head"><span class="acg-eyebrow">Next Step</span>
       <h2>Turn the Numbers Into a Plan</h2>

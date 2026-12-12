@@ -148,8 +148,8 @@
     },
     {
       id: 'sectors',
-      keywords: ['sector', 'sectors', 'industry', 'industries', 'domain', 'saas', 'fintech', 'healthcare', 'healthtech', 'edtech', 'agritech', 'manufacturing', 'consumer', 'd2c', 'retail', 'ai', 'cleantech', 'climate', 'ev', 'real estate', 'proptech', 'logistics', 'infrastructure', 'ecommerce', 'e-commerce'],
-      answer: 'We\'re sector-agnostic and cover Technology &amp; SaaS, AI, FinTech, Healthcare &amp; Life Sciences, Consumer &amp; Retail, Manufacturing, Infrastructure, Logistics, AgriTech, EdTech, Climate &amp; Sustainability, EV &amp; Mobility, Real Estate &amp; PropTech, and Impact enterprises.<br><a href="index.html#sectors">Explore what investors look for in each sector →</a>',
+      keywords: ['impact', 'impact enterprise', 'social enterprise', 'social impact', 'esg', 'csr', 'sustainability', 'focus', 'sector', 'sectors', 'industry', 'industries', 'domain', 'saas', 'fintech', 'healthcare', 'healthtech', 'edtech', 'agritech', 'manufacturing', 'consumer', 'd2c', 'retail', 'ai', 'cleantech', 'climate', 'ev', 'real estate', 'proptech', 'logistics', 'infrastructure', 'ecommerce', 'e-commerce'],
+      answer: 'Our <b>preferred focus is impact enterprises</b>: businesses delivering measurable social and environmental outcomes. We also cover Technology &amp; SaaS, AI, FinTech, Healthcare &amp; Life Sciences, Consumer &amp; Retail, Manufacturing, Infrastructure, Logistics, AgriTech, EdTech, Climate &amp; Sustainability, EV &amp; Mobility, Real Estate &amp; PropTech, and Impact enterprises.<br><a href="index.html#sectors">Explore what investors look for in each sector →</a>',
       chips: ['Raise funding', 'Eligibility']
     },
     {
