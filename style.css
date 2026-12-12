@@ -162,7 +162,7 @@ nav.scrolled {
 
 /* Logo container - preserving the original acgpng.png aspect ratio */
 .logo-icon {
-  height: 42px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -172,7 +172,7 @@ nav.scrolled {
 }
 
 .logo-icon img {
-  height: 38px;
+  height: 46px;
   width: auto;
   object-fit: contain;
   display: block;
@@ -1352,4 +1352,10 @@ textarea:focus-visible,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Phones: keep the bar height the mobile menu panel is positioned against */
+@media (max-width: 768px) {
+  .logo-icon { height: 42px; }
+  .logo-icon img { height: 40px; }
 }
