@@ -494,6 +494,34 @@
       text-align: center;
     }
 
+    /* HERO START-HERE PANEL (desktop) */
+    .hero-panel {
+      position: absolute;
+      right: 2.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 400px;
+      z-index: 2;
+      background: linear-gradient(155deg, #0B1F3A, #173F6B);
+      border-top: 3px solid var(--gold-premium);
+      border-radius: 6px;
+      padding: 30px 30px 26px;
+      box-shadow: 0 24px 60px rgba(11, 31, 58, 0.22);
+      color: #FFFFFF;
+    }
+    .hero-panel-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #E4C982; }
+    .hero-panel h2 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; line-height: 1.25; margin: 8px 0 18px; color: #FFFFFF; }
+    .hero-panel ul { list-style: none; padding: 0; margin: 0 0 22px; }
+    .hero-panel li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .hero-panel li:last-child { border-bottom: none; }
+    .hero-panel li i { flex-shrink: 0; width: 36px; height: 36px; border-radius: 4px; background: rgba(198, 154, 58, 0.16); color: var(--gold-premium); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .hero-panel li span { font-size: 13px; line-height: 1.55; color: #B9C5D6; }
+    .hero-panel li b { display: block; font-size: 14px; font-weight: 600; color: #FFFFFF; margin-bottom: 2px; }
+    .hero-panel-cta { display: block; text-align: center; background: var(--gold-premium); color: var(--navy-primary); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; padding: 13px 16px; border-radius: 3px; transition: background 0.2s ease, color 0.2s ease; }
+    .hero-panel-cta:hover { background: #FFFFFF; }
+    @media (min-width: 1061px) { .hero { min-height: 600px; } }
+    @media (max-width: 1060px) { .hero-panel { display: none; } }
+
     /* SECTOR COVERAGE (interactive tiles + detail pop-up) */
     .sector-tile {
       display: flex;
@@ -1010,6 +1038,16 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
             Investors →</a>
         </div>
       </div>
+      <aside class="hero-panel" aria-label="Start here">
+        <span class="hero-panel-eyebrow">Start here</span>
+        <h2>Is your business investor&#8209;ready?</h2>
+        <ul>
+          <li><i class="ti ti-gauge"></i><span><b>Readiness Score</b>Eight questions, a score out of 100 and your top gaps.</span></li>
+          <li><i class="ti ti-chart-donut"></i><span><b>Dilution &amp; runway calculators</b>See your ownership after the round and when to start raising.</span></li>
+          <li><i class="ti ti-brand-whatsapp"></i><span><b>Talk to an advisor</b>Share your numbers with our team in one tap.</span></li>
+        </ul>
+        <a class="hero-panel-cta" href="tools.html#readiness">Take the free readiness score →</a>
+      </aside>
     </section>
 
   </div>
@@ -1356,9 +1394,9 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
     <div class="footer-bottom-bar" style="display:flex;align-items:center;justify-content:space-between;padding-top:24px;flex-wrap:wrap;gap:12px;">
       <span style="font-size:12px;color:#8FA0B8;letter-spacing:0.3px;">© 2026 Alaka Capital Group. All Rights Reserved.</span>
       <div style="display:flex;align-items:center;gap:6px;">
-        <a href="#" style="font-size:12px;color:#8FA0B8;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#8FA0B8'">Privacy Policy</a>
+        <a href="privacy.html" style="font-size:12px;color:#8FA0B8;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#8FA0B8'">Privacy Policy</a>
         <span style="color:#8FA0B8;font-size:12px;padding:0 4px;">|</span>
-        <a href="#" style="font-size:12px;color:#8FA0B8;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#8FA0B8'">Terms of Use</a>
+        <a href="terms.html" style="font-size:12px;color:#8FA0B8;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#8FA0B8'">Terms of Use</a>
       </div>
     </div>
     <p class="footer-disclaimer">Disclaimer: Information on this website is for general informational purposes only and does not constitute an offer, solicitation, investment recommendation or guarantee of financing. Any engagement is subject to an agreed scope and applicable laws and regulations. Alaka Capital Group does not represent that it is a bank, broker, fund manager or regulated intermediary; regulated activities, if any, will be undertaken only where legally permitted and with the required authorisations.</p>
