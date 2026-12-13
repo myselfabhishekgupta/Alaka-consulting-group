@@ -187,7 +187,7 @@
     {
       id: 'location',
       keywords: ['office', 'offices', 'address', 'location', 'located', 'where', 'ahmedabad', 'indore', 'gujarat', 'visit', 'city', 'india', 'map'],
-      answer: 'Our offices:<ul><li><b>Ahmedabad (HQ)</b>: 202, Applewood, Gujarat 380057, India</li><li><b>Indore</b>: 401, 4th floor, Mangal City Mall, Scheme No. 54 PU 4, Vijay Nagar, Indore, MP 452010</li></ul>We work with clients across India. Please message us before visiting so we can set up a meeting.',
+      answer: 'Our offices:<ul><li><b>Ahmedabad (HQ)</b>: 202, Applewood, Ahmedabad, Gujarat 380057, India</li><li><b>Indore</b>: 401, 4th floor, Mangal City Mall, Scheme No. 54 PU 4, Vijay Nagar, Indore, MP 452010</li></ul>We work with clients across India. Please message us before visiting so we can set up a meeting.',
       chips: ['Contact details', 'Office hours']
     },
     {

@@ -1061,6 +1061,10 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Consent mode: nothing is stored until the visitor accepts (see consent.js)
+  var acgConsent = null; try { acgConsent = localStorage.getItem('acgConsent'); } catch (e) {}
+  var acgOk = acgConsent === 'granted' ? 'granted' : 'denied';
+  gtag('consent', 'default', { analytics_storage: acgOk, ad_storage: acgOk, ad_user_data: acgOk, ad_personalization: acgOk });
   gtag('js', new Date());
 
   gtag('config', 'G-HQRPEJ8D8S');
@@ -1075,12 +1079,11 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
+try { if (localStorage.getItem('acgConsent') !== 'granted') fbq('consent', 'revoke'); } catch (e) { fbq('consent', 'revoke'); }
 fbq('init', '1787472185886266');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
-/></noscript>
+
 <!-- End Meta Pixel Code -->
 </head>
 
@@ -1477,7 +1480,7 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
             <span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(214,161,60,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C69A3A" stroke-width="1.6"><circle cx="12" cy="11" r="3"/><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/></svg>
             </span>
-            <p style="font-size:13px;color:#8FA0B8;line-height:1.7;margin:0;">202, Applewood,<br>Gujarat 380057, India</p>
+            <p style="font-size:13px;color:#8FA0B8;line-height:1.7;margin:0;">202, Applewood,<br>Ahmedabad, Gujarat 380057, India</p>
           </div>
         </div>
       </div>
@@ -1589,6 +1592,7 @@ src="https://www.facebook.com/tr?id=1787472185886266&ev=PageView&noscript=1"
   <script src="newsletter.js"></script>
   <script src="chatbot.js" defer></script>
   <script src="site.js" defer></script>
+<script src="consent.js" defer></script>
 <script src="search.js" defer></script>
   <script src="sectors.js" defer></script>
 <script src="landing.js" defer></script>
