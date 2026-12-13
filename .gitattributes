@@ -1,0 +1,8 @@
+# Keep line endings consistent (LF) for all text files; images stay binary.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
