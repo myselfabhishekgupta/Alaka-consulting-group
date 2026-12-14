@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Peer selection, EV/Revenue and EV/EBITDA multiples, and the adjustments that keep a comparison fair.">
+<link rel="canonical" href="https://alakacg.com/insight-using-comparable-company-analysis-cca.html">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alaka Capital Group">
+<meta property="og:title" content="Using Comparable Company Analysis (CCA) | Alaka Capital Group">
+<meta property="og:description" content="Peer selection, EV/Revenue and EV/EBITDA multiples, and the adjustments that keep a comparison fair.">
+<meta property="og:url" content="https://alakacg.com/insight-using-comparable-company-analysis-cca.html">
+<meta property="og:image" content="https://alakacg.com/logo-templates/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Using Comparable Company Analysis (CCA) | Alaka Capital Group">
+<meta name="twitter:description" content="Peer selection, EV/Revenue and EV/EBITDA multiples, and the adjustments that keep a comparison fair.">
+<meta name="twitter:image" content="https://alakacg.com/logo-templates/og-image.jpg">
+<title>Using Comparable Company Analysis (CCA) | Alaka Capital Group Insights</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" sizes="32x32" href="logo-templates/favicon-32.png">
+  <link rel="apple-touch-icon" href="logo-templates/apple-touch-icon.png">
+  <script>(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.classList.add("acg-motion");if(!sessionStorage.getItem("acgIntro")){d.classList.add("acg-intro");setTimeout(function(){d.classList.remove("acg-intro")},4500)}}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+<link rel="stylesheet" href="reader.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HQRPEJ8D8S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  // Consent mode: nothing is stored until the visitor accepts (see consent.js)
+  var acgConsent = null; try { acgConsent = localStorage.getItem('acgConsent'); } catch (e) {}
+  var acgOk = acgConsent === 'granted' ? 'granted' : 'denied';
+  gtag('consent', 'default', { analytics_storage: acgOk, ad_storage: acgOk, ad_user_data: acgOk, ad_personalization: acgOk });
+  gtag('js', new Date());
+
+  gtag('config', 'G-HQRPEJ8D8S');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+try { if (localStorage.getItem('acgConsent') !== 'granted') fbq('consent', 'revoke'); } catch (e) { fbq('consent', 'revoke'); }
+fbq('init', '1787472185886266');
+fbq('track', 'PageView');
+</script>
+
+<!-- End Meta Pixel Code -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Using Comparable Company Analysis (CCA): Peer Selection, Multiples Normalization, and Pitfalls","description":"Peer selection, EV/Revenue and EV/EBITDA multiples, and the adjustments that keep a comparison fair.","articleSection":"Valuation","url":"https://alakacg.com/insight-using-comparable-company-analysis-cca.html","mainEntityOfPage":"https://alakacg.com/insight-using-comparable-company-analysis-cca.html","image":"https://alakacg.com/logo-templates/og-image.jpg","author":{"@type":"Organization","name":"Alaka Capital Group","url":"https://alakacg.com/"},"publisher":{"@type":"Organization","name":"Alaka Capital Group","logo":{"@type":"ImageObject","url":"https://alakacg.com/logo-templates/acgpng.png"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alakacg.com/"},{"@type":"ListItem","position":2,"name":"Insights","item":"https://alakacg.com/insights.html"},{"@type":"ListItem","position":3,"name":"Using Comparable Company Analysis (CCA)","item":"https://alakacg.com/insight-using-comparable-company-analysis-cca.html"}]}</script>
+<style>
+  .rdr-page .modal-card.article-reader { height: auto; overflow: visible; position: static; }
+  .rdr-page .rdr-layout { padding-top: 120px; }
+  .rdr-crumbs { font-size: 13px; color: var(--rd-muted); margin-bottom: 22px; }
+  .rdr-crumbs a { color: var(--rd-muted); text-decoration: none; } .rdr-crumbs a:hover { color: var(--rd-accent); }
+  .rdr-toc a { display: block; }
+  .rdr-page .rdr-nav a { text-decoration: none; text-align: left; background: var(--rd-soft); border: 1px solid var(--rd-line); border-radius: 12px; padding: 18px 20px; color: var(--rd-head); transition: border-color .2s, transform .2s; }
+  .rdr-page .rdr-nav a:hover { border-color: var(--rd-accent); transform: translateY(-2px); }
+  .rdr-page .rdr-nav a small { display: block; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--rd-accent); margin-bottom: 6px; font-weight: 700; }
+  .rdr-page .rdr-nav a b { display: block; font-family: var(--font-heading); font-size: 15.5px; line-height: 1.4; font-weight: 600; }
+  .rdr-page .rdr-nav a.next { text-align: right; }
+  @media (max-width: 1100px) { .rdr-page .rdr-toc { display: none; } .rdr-page .rdr-layout { padding-top: 100px; } }
+  @media (max-width: 640px) { .rdr-page .rdr-layout { padding-top: 84px; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-icon">
+      <img src="logo-templates/acgpng.png" alt="Alaka Logo">
+    </div>
+    <div class="logo-text">
+      <div class="top">Alaka</div>
+      <div class="sub">Capital Group</div>
+    </div>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <a href="startups.html">For Startups</a>
+    <a href="investors.html">For Investors</a>
+    <a href="insights.html" class="active">Insights</a>
+    <a href="tools.html">Tools</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="rdr rdr-page">
+<div class="modal-card article-reader" data-theme="light" data-size="m">
+  <div class="rdr-layout">
+    <aside class="rdr-toc" aria-label="In this article">
+      <b>In this article</b>
+      <ol>
+        <li><a href="#rdr-sum">Executive summary</a></li>
+        <li><a href="#s0">Selecting the True Peer Universe</a></li>
+        <li><a href="#s1">Normalizing Financial Metrics</a></li>
+        <li><a href="#rdrDone">Next steps</a></li>
+      </ol>
+      <p class="rdr-toc-meta"><a href="insights.html#open=art-6" style="color:var(--rd-accent);font-weight:600;text-decoration:none;">Open in immersive reader →</a><br>Listen, night mode &amp; more</p>
+    </aside>
+
+    <article class="rdr-main">
+      <p class="rdr-crumbs"><a href="index.html">Home</a> / <a href="insights.html">Insights</a> / Valuation</p>
+      <header class="rdr-head">
+        <div class="rdr-kicker"><span class="acg-tag">Valuation</span><span>Insight 06 of 12</span></div>
+        <h1 style="font-family:var(--font-heading);font-size:clamp(28px,4.2vw,46px);line-height:1.15;color:var(--rd-head);margin:0 0 18px;letter-spacing:-0.5px;">Using Comparable Company Analysis (CCA): Peer Selection, Multiples Normalization, and Pitfalls</h1>
+        <p class="rdr-dek">Peer selection, EV/Revenue and EV/EBITDA multiples, and the adjustments that keep a comparison fair.</p>
+        <div class="article-meta">
+          <span class="article-meta-badge">Comparative Valuation</span>
+          <span class="article-meta-item">Alaka Capital Group Advisory Team</span>
+          <span class="article-meta-item">7 Min Read</span>
+        </div>
+      </header>
+
+      <section class="rdr-learn" aria-label="What you will learn">
+        <h4>What you'll learn</h4>
+        <ul>
+          <li>Selecting the True Peer Universe</li>
+          <li>Normalizing Financial Metrics</li>
+        </ul>
+      </section>
+
+      <div class="rdr-body">
+
+      <div class="article-callout" id="rdr-sum">
+        <h4>Executive Summary</h4>
+        <p>Comparable Company Analysis is the most common valuation methodology deployed in corporate finance. However, misidentifying peer groups or failing to normalize earnings leads to severely distorted valuation conclusions.</p>
+      </div>
+      <div class="article-prose">
+        <h3 id="s0"><span class="rdr-hn">01</span><span>Selecting the True Peer Universe</span></h3>
+        <p>Peers must share fundamental operating characteristics beyond general industry buzzwords:</p>
+        <ul>
+          <li><strong>Business Model:</strong> Recurring subscription vs. transactional vs. project-based revenue.</li>
+          <li><strong>Margin Profiles:</strong> Gross margin alignment (<mark class="rdr-num">80%</mark> software gross margin cannot be benchmarked against <mark class="rdr-num">25%</mark> tech-enabled services).</li>
+          <li><strong>Geographic Exposure &amp; Scale:</strong> Adjusting for mature market multiples vs. emerging market risk premiums.</li>
+        </ul>
+
+        <h3 id="s1"><span class="rdr-hn">02</span><span>Normalizing Financial Metrics</span></h3>
+        <p>Raw accounting metrics must be adjusted to reflect normalized operational performance. Key normalization items include removing one-time non-recurring restructuring expenses, owner compensation adjustments to market rates, and normalizing capitalized software expenditures.</p>
+      </div>
+    
+      </div>
+
+      <section class="rdr-done is-done" id="rdrDone">
+        <div class="rdr-done-badge" aria-hidden="true">✓</div>
+        <h2 style="font-family:var(--font-heading);font-size:26px;color:#fff;margin:0 0 8px;">Want to apply this to your own raise?</h2>
+        <p>Our advisory team can walk through how this applies to your business, your stage and your investors.</p>
+        <div class="card-actions">
+          <a class="acg-btn gold" href="mailto:contact@alakacg.com?subject=Advisory%20enquiry%3A%20Using%20Comparable%20Company%20Analysis%20(CCA)%3A%20Peer%20Selection%2C%20Multiples%20Normalization%2C%20and%20Pitfalls&body=Hi%20Alaka%20Capital%20Group%20team%2C%0A%0AI%20just%20read%20%22Using%20Comparable%20Company%20Analysis%20(CCA)%3A%20Peer%20Selection%2C%20Multiples%20Normalization%2C%20and%20Pitfalls%22%20on%20your%20website%20and%20would%20like%20to%20discuss%20how%20it%20applies%20to%20my%20business.%0A%0AName%3A%0ACompany%3A%0APhone%3A%0A%0AThank%20you.">Discuss this with our team →</a>
+          <a class="acg-btn rdr-ghost" href="insights.html">All insights</a>
+        </div>
+      </section>
+
+      <nav class="rdr-nav" aria-label="More insights">
+        <a href="insight-what-investors-look-for-in-a-pitch.html"><small>← Previous</small><b>What Investors Look for in a Pitch: Translating Operational Vision into an Institutional Case</b></a>
+        <a class="next" href="insight-demystifying-term-sheets.html"><small>Up next →</small><b>Demystifying Term Sheets: Liquidation Preferences, Anti-Dilution, and Governance Clauses</b></a>
+      </nav>
+    </article>
+  </div>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer style="background:#0B1F3A;border-top:1px solid rgba(228,234,241,0.12);">
+  <div class="footer-wrap" style="max-width:1240px;margin:0 auto;padding:56px 48px 32px;">
+
+    <!-- Top Row -->
+    <div class="footer-top-grid" style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1.4fr;gap:48px;padding-bottom:44px;border-bottom:1px solid rgba(228,234,241,0.12);">
+
+      <!-- Brand -->
+      <div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;">
+          <span style="display:flex;align-items:center;justify-content:center;flex-shrink:0;width:64px;height:48px;background:#FFFFFF;border-radius:4px;padding:4px;"><img src="logo-templates/acgpng.png" alt="Alaka Capital Group logo" style="width:100%;height:100%;object-fit:contain;"></span>
+          <div style="display:flex;flex-direction:column;line-height:1.2;">
+            <b style="font-family:'Inter',sans-serif;font-size:12px;font-weight:500;letter-spacing:2.5px;color:#FFFFFF;">ALAKA</b>
+            <span style="font-size:9px;letter-spacing:2px;color:#8FA0B8;">CAPITAL GROUP</span>
+          </div>
+        </div>
+        <p style="font-size:13px;line-height:1.8;color:#8FA0B8;max-width:220px;">We help startups and growth-stage businesses raise capital, connect with investors, and build long-term value.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 style="font-family:'Inter',sans-serif;font-size:13px;letter-spacing:1.5px;color:#C69A3A;font-weight:500;text-transform:uppercase;margin-bottom:22px;">Quick Links</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+          <li><a href="index.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Home</a></li>
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Services</a></li>
+          <li><a href="startups.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">For Startups</a></li>
+          <li><a href="investors.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">For Investors</a></li>
+          <li><a href="insights.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Insights</a></li>
+          <li><a href="tools.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Founder Toolkit</a></li>
+          <li><a href="careers.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Careers</a></li>
+          <li><a href="contact.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Contact</a></li>
+          <li><a href="about.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">About Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 style="font-family:'Inter',sans-serif;font-size:13px;letter-spacing:1.5px;color:#C69A3A;font-weight:500;text-transform:uppercase;margin-bottom:22px;">Services</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;">
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Fundraising Advisory</a></li>
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Investor Connect</a></li>
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Financial Modeling</a></li>
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Pitch Deck Advisory</a></li>
+          <li><a href="services.html" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">Valuation Support</a></li>
+        </ul>
+      </div>
+
+      <!-- Get in Touch -->
+      <div>
+        <h4 style="font-family:'Inter',sans-serif;font-size:13px;letter-spacing:1.5px;color:#C69A3A;font-weight:500;text-transform:uppercase;margin-bottom:22px;">Get in Touch</h4>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Phone -->
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(214,161,60,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C69A3A" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.6 2.1z"/></svg>
+            </span>
+            <a href="tel:+917759880916" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">+91 77598 80916</a>
+          </div>
+          <!-- Email -->
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(214,161,60,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C69A3A" stroke-width="1.6"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+            </span>
+            <a href="mailto:contact@alakacg.com" style="font-size:13.5px;color:#B9C5D6;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#B9C5D6'">contact@alakacg.com</a>
+          </div>
+          <!-- Address -->
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <span style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(214,161,60,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C69A3A" stroke-width="1.6"><circle cx="12" cy="11" r="3"/><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z"/></svg>
+            </span>
+            <p style="font-size:13px;color:#8FA0B8;line-height:1.7;margin:0;">202, Applewood,<br>Ahmedabad, Gujarat 380057, India</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="footer-newsletter">
+      <div class="footer-newsletter-text">
+        <h4>Subscribe to our Newsletter</h4>
+        <p>Fundraising insights, investor trends and market updates — delivered to your inbox.</p>
+      </div>
+      <form class="newsletter-form" data-endpoint="" novalidate>
+        <div class="newsletter-field">
+          <input type="email" name="email" placeholder="Enter your email address" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </div>
+        <p class="newsletter-status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom-bar" style="display:flex;align-items:center;justify-content:space-between;padding-top:24px;flex-wrap:wrap;gap:12px;">
+      <span style="font-size:12px;color:#8FA0B8;letter-spacing:0.3px;">© 2026 Alaka Capital Group. All Rights Reserved.</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <a href="privacy.html" style="font-size:12px;color:#8FA0B8;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#8FA0B8'">Privacy Policy</a>
+        <span style="color:#8FA0B8;font-size:12px;padding:0 4px;">|</span>
+        <a href="terms.html" style="font-size:12px;color:#8FA0B8;text-decoration:none;" onmouseover="this.style.color='#C69A3A'" onmouseout="this.style.color='#8FA0B8'">Terms of Use</a>
+      </div>
+    </div>
+    <p class="footer-disclaimer">Disclaimer: Information on this website is for general informational purposes only and does not constitute an offer, solicitation, investment recommendation or guarantee of financing. Any engagement is subject to an agreed scope and applicable laws and regulations. Alaka Capital Group does not represent that it is a bank, broker, fund manager or regulated intermediary; regulated activities, if any, will be undertaken only where legally permitted and with the required authorisations.</p>
+  </div>
+</footer>
+
+<script>
+  const siteNav = document.querySelector('nav');
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  let lockedScrollY = 0;
+
+  function openNav() {
+    lockedScrollY = window.scrollY;
+    navLinks.classList.add('nav-open');
+    navToggle.classList.add('active');
+    navToggle.setAttribute('aria-expanded', 'true');
+    document.body.style.top = `-${lockedScrollY}px`;
+    document.body.classList.add('nav-lock');
+  }
+
+  function closeNav() {
+    if (!navLinks.classList.contains('nav-open')) return;
+    navLinks.classList.remove('nav-open');
+    navToggle.classList.remove('active');
+    navToggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('nav-lock');
+    document.body.style.top = '';
+    window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
+  }
+
+  navToggle.addEventListener('click', () => {
+    if (navLinks.classList.contains('nav-open')) {
+      closeNav();
+    } else {
+      openNav();
+    }
+  });
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', closeNav);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeNav();
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeNav();
+  }, { passive: true });
+
+  window.addEventListener('scroll', () => {
+    siteNav.classList.toggle('scrolled', window.scrollY > 10);
+  }, { passive: true });
+</script>
+  <script src="newsletter.js"></script>
+  <script src="chatbot.js" defer></script>
+  <script src="site.js" defer></script>
+<script src="consent.js" defer></script>
+<script src="search.js" defer></script>
+
+</body>
+</html>

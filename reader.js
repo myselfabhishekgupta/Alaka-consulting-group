@@ -265,7 +265,8 @@
   });
 
   // Wiring
-  document.querySelectorAll('.btn-read-article').forEach((btn) => btn.addEventListener('click', (e) => {
+  document.querySelectorAll('.btn-read-article, .insight-link').forEach((btn) => btn.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; // let new-tab clicks open the full page
     e.preventDefault(); open(btn.dataset.articleId, btn);
   }));
   el.close.addEventListener('click', close);

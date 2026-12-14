@@ -165,3 +165,7 @@ html.acg-motion .rdr.open .rdr-body { animation-delay: .16s; }
 /* Theme-aware details */
 .rdr .rdr-head .article-meta-badge { background: var(--rd-mark); color: var(--rd-head); border-color: var(--rd-line); }
 .rdr .rdr-body .article-prose h3 { border-color: var(--rd-line); }
+
+/* Card titles link to the full article page */
+.insight-link { color: inherit; text-decoration: none; transition: color .2s; }
+.insight-link:hover { color: var(--gold-premium); }
